@@ -24,7 +24,7 @@ S = {
     "momentum_comeback": 8,  # cours (domination 8+)
     "under_serre": 5,        # choix : « écart serré en 2e demie » = 5 points ou moins
     "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
-    "avance": 45,            # retard mesuré : ESPN 3:11 reçu quand le vrai match était à 2:30 (~40 s)
+    "avance": 30,            # retard mesuré : ESPN 3:11 reçu quand le vrai match était à 2:30 (~40 s)
 }
 
 # Toutes les fenêtres sont en temps RÉEL du match : le retard d'ESPN est compensé par S["avance"].
