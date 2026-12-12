@@ -2,10 +2,9 @@ name: Alertes EDP
 
 on:
   schedule:
-    # Saison NCAA (nov. à avril), heures en UTC : 11 h, 16 h 30 et 22 h (heure de l'Est)
-    - cron: "0 16 * 11,12,1,2,3,4 *"
-    - cron: "30 21 * 11,12,1,2,3,4 *"
-    - cron: "0 3 * 11,12,1,2,3,4 *"
+    # Saison NCAA (nov. à avril) : un départ chaque heure de 10 h à 2 h (heure de l'Est).
+    # Si une session tourne déjà, la suivante attend; si GitHub en saute une, la suivante prend le relais.
+    - cron: "17 0-7,15-23 * 11,12,1,2,3,4 *"
     # Le 1er de chaque mois : garde le projet actif (GitHub coupe les horaires après 60 jours sans activité)
     - cron: "0 12 1 * *"
   workflow_dispatch:
