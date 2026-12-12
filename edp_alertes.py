@@ -366,7 +366,7 @@ def main():
         except Exception as e:
             print(f"Telegram : échec ({e})")
         return
-    pause = CONFIG.get("intervalle_sec", 30)
+    pause = CONFIG.get("intervalle_sec", 15)
     duree = argument("--duree")              # en secondes (GitHub : une session max. 6 h)
     auto = "--arret-auto" in sys.argv        # s'arrête quand il ne reste plus de matchs
     debut, dernier_check, vides = time.time(), 0.0, 0

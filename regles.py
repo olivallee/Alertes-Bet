@@ -26,6 +26,10 @@ S = {
     "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
 }
 
+# Team Total : Bet365 ferme les lignes à 4:00. Avec le délai d'ESPN (~30 s), on alerte de 5:30 à 4:05.
+TT_FENETRE = (245, 330)   # secondes restantes
+TT_PRE = (331, 450)       # pré-alerte de 7:30 à 5:31
+
 FENETRES = {4: (225, 270), 3: (165, 195), 2: (105, 135)}  # secondes restantes
 
 
@@ -62,7 +66,7 @@ def _alerte(g, code, titre, crit, ligne, fen=""):
 # ---------------- NCAAB masculin (2e demie = période 2) ----------------
 
 def ncaab_tt_over(g):
-    if g["periode"] != 2 or not (225 <= g["sec"] <= 270):
+    if g["periode"] != 2 or not (TT_FENETRE[0] <= g["sec"] <= TT_FENETRE[1]):
         return None
     m, t = _meneur(g)
     ecart = m["score"] - t["score"]
@@ -74,7 +78,7 @@ def ncaab_tt_over(g):
         (f"Pas de comeback adverse (momentum {t['nom']} {mom_adv:+d}, sous +{S['momentum_comeback']})", mom_adv < S["momentum_comeback"]),
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
-    ligne = f"{m['nom']} TT over entre {m['score'] + 7.5} et {m['score'] + 10.5} (il faut 8 à 11 pts)"
+    ligne = f"{m['nom']} TT over entre {m['score'] + 7.5} et {m['score'] + 10.5} (il faut 8 à 11 pts) · VITE : lignes fermées à 4:00"
     return _alerte(g, "tt", "Team Total Over", crit, ligne)
 
 
@@ -160,7 +164,7 @@ def ncaab_ml_comeback(g):
 # ---------------- NCAAW féminin (4e quart = période 4) ----------------
 
 def ncaaw_tt_over(g):
-    if g["periode"] != 4 or not (240 <= g["sec"] <= 300):
+    if g["periode"] != 4 or not (TT_FENETRE[0] <= g["sec"] <= TT_FENETRE[1]):
         return None
     m, t = _meneur(g)
     ecart = m["score"] - t["score"]
@@ -172,7 +176,7 @@ def ncaaw_tt_over(g):
         (f"Momentum du 4e égal (écart de {mom}, 7 = no good)", mom <= S["ncaaw_momentum_max"]),
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
-    ligne = f"{m['nom']} TT over entre {m['score'] + 5.5} et {m['score'] + 7.5} (il faut 6 à 8 pts)"
+    ligne = f"{m['nom']} TT over entre {m['score'] + 5.5} et {m['score'] + 7.5} (il faut 6 à 8 pts) · VITE : lignes fermées à 4:00"
     return _alerte(g, "wtt", "Team Total Over 4e quart", crit, ligne)
 
 
@@ -196,6 +200,46 @@ def ncaaw_gt_over(g):
     return _alerte(g, "wgto", f"Game Total Over · {fen} min", crit, ligne, fen)
 
 
+# ---------------- Pré-alertes : 1 à 2 min avant la fenêtre, pour ouvrir Bet365 à l'avance ----------------
+
+def ncaab_tt_pre(g):
+    if g["periode"] != 2 or not (TT_PRE[0] <= g["sec"] <= TT_PRE[1]):
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom_adv = t["pts_per"] - m["pts_per"]
+    crit = [
+        (f"Écart {ecart} (4 à 10 visé)", 3 <= ecart <= 11),
+        (f"{t['fautes_per'] if t['fautes_per'] is not None else '?'} fautes adverses en 2e demie (bonus à 7)", _ge(t["fautes_per"], 5)),
+        (f"{m['nom']} : {m['pts_per']} pts en 2e demie (30 visé)", m["pts_per"] >= 24),
+        (f"Pas de comeback adverse (momentum {t['nom']} {mom_adv:+d})", mom_adv < S["momentum_comeback"]),
+        (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
+    ]
+    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:30 (lignes fermées à 4:00)"
+    a = _alerte(g, "ttpre", "Pré-alerte Team Total Over", crit, ligne)
+    a["pre"] = True
+    return a
+
+
+def ncaaw_tt_pre(g):
+    if g["periode"] != 4 or not (TT_PRE[0] <= g["sec"] <= TT_PRE[1]):
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom = abs(m["pts_per"] - t["pts_per"])
+    crit = [
+        (f"Écart {ecart} (4 à 10 visé)", 3 <= ecart <= 11),
+        (f"{t['fautes_per'] if t['fautes_per'] is not None else '?'} fautes adverses dans le quart (bonus à 5)", _ge(t["fautes_per"], 3)),
+        (f"{m['nom']} : {m['pts_per']} pts au 4e (10 visé)", m["pts_per"] >= 7),
+        (f"Momentum du 4e égal (écart de {mom})", mom <= S["ncaaw_momentum_max"]),
+        (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
+    ]
+    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:30 (lignes fermées à 4:00)"
+    a = _alerte(g, "wttpre", "Pré-alerte Team Total Over 4e quart", crit, ligne)
+    a["pre"] = True
+    return a
+
+
 def _fmt_pct(t):
     if t.get("lf_pct") is None:
         return "n/d"
@@ -203,8 +247,8 @@ def _fmt_pct(t):
 
 
 REGLES = {
-    "ncaab": [ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
-    "ncaaw": [ncaaw_tt_over, ncaaw_gt_over],
+    "ncaab": [ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
+    "ncaaw": [ncaaw_tt_pre, ncaaw_tt_over, ncaaw_gt_over],
 }
 
 
@@ -222,11 +266,11 @@ def message(g, a):
     a_, b_ = g["equipes"]
     mm, ss = divmod(int(g["sec"]), 60)
     per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
-    lignes = [f"🏀 {a['titre']} ({g['ligue'].upper()})",
+    lignes = [f"{'🟡' if a.get('pre') else '🏀'} {a['titre']} ({g['ligue'].upper()})",
               f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · {mm}:{ss:02d} · {per}"
               + (f" · source {g['source']}" if g.get("source") else "")]
     for txt, ok in a["criteres"]:
         lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
     lignes.append("→ " + a["ligne"])
-    lignes.append("Vérifie la ligne dans Bet365 avant de miser.")
+    lignes.append("Pas encore le moment de miser : attends l'alerte 🏀." if a.get("pre") else "Vérifie la ligne dans Bet365 avant de miser.")
     return "\n".join(lignes)

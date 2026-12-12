@@ -3,5 +3,5 @@
   "telegram_chat_id": "COLLE_ICI_TON_CHAT_ID",
   "ligues": ["ncaab", "ncaaw"],
   "sofascore": true,
-  "intervalle_sec": 30
+  "intervalle_sec": 15
 }
