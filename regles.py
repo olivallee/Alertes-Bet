@@ -24,10 +24,11 @@ S = {
     "momentum_comeback": 8,  # cours (domination 8+)
     "under_serre": 5,        # choix : « écart serré en 2e demie » = 5 points ou moins
     "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
-    "avance": 30,            # retard mesuré : ESPN 3:11 reçu quand le vrai match était à 2:30 (~40 s)
+    "avance": 30,            # retard d'ESPN à compenser quand le chrono tourne, en secondes
 }
 
-# Toutes les fenêtres sont en temps RÉEL du match : le retard d'ESPN est compensé par S["avance"].
+# Toutes les fenêtres sont en temps RÉEL du match : le retard d'ESPN est compensé par S["avance"],
+# seulement quand le chrono tourne (s'il est arrêté, le temps d'ESPN est déjà le bon).
 # Team Total : Bet365 ferme ces lignes à 4:00, donc fenêtre de 5:00 à 4:05.
 TT_FENETRE = (245, 300)   # secondes restantes
 TT_PRE = (301, 420)       # pré-alerte de 7:00 à 5:01
@@ -255,10 +256,12 @@ REGLES = {
 
 
 def temps_reel(g):
-    """Copie de l'état avec le temps estimé du vrai match (ESPN a ~40 s de retard)."""
+    """Copie de l'état avec le temps estimé du vrai match.
+    Chrono qui tourne : ESPN est en retard, on retranche S["avance"].
+    Chrono arrêté (même temps qu'à la lecture précédente) : on garde le temps d'ESPN."""
     g2 = dict(g)
     g2["sec_espn"] = g["sec"]
-    g2["sec"] = max(0, g["sec"] - S["avance"])
+    g2["sec"] = g["sec"] if g.get("horloge_arretee") else max(0, g["sec"] - S["avance"])
     return g2
 
 
@@ -283,7 +286,7 @@ def message(g, a):
     per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
     lignes = [f"{'🟡' if a.get('pre') else '🏀'} {a['titre']} ({g['ligue'].upper()})",
               f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
-              + (f" ({g.get('source', 'source')} {em}:{es:02d})" if S["avance"] else "")]
+              + (f" ({g.get('source', 'source')} {em}:{es:02d}" + (", chrono arrêté" if g.get("horloge_arretee") else "") + ")" if S["avance"] else "")]
     for txt, ok in a["criteres"]:
         lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
     lignes.append("→ " + a["ligne"])

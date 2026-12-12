@@ -312,9 +312,19 @@ def tous_les_etats(verbeux=False):
     return etats
 
 
+DERNIERE_LECTURE = {}   # id du match -> (période, secondes) à la lecture précédente
+PROCHE = {"vrai": False}
+
+
 def passage(deja, verbeux=False):
     nouvelles = 0
+    PROCHE["vrai"] = False
     for g in tous_les_etats(verbeux):
+        avant = DERNIERE_LECTURE.get(g["id"])
+        g["horloge_arretee"] = avant == (g["periode"], g["sec"])
+        DERNIERE_LECTURE[g["id"]] = (g["periode"], g["sec"])
+        if g["sec"] <= 9 * 60:
+            PROCHE["vrai"] = True
         if verbeux:
             a, b = g["equipes"]
             log(f"  [{g['source']}] {a['nom']} {a['score']}-{b['score']} {b['nom']} · P{g['periode']} {int(g['sec'])}s · fautes {a['fautes_per']}/{b['fautes_per']}")
@@ -390,7 +400,7 @@ def main():
             if vides >= 2:
                 print("Plus de match NCAA dans les prochaines heures : arrêt.")
                 break
-        time.sleep(pause)
+        time.sleep(CONFIG.get("intervalle_rapide_sec", 8) if PROCHE["vrai"] else pause)
 
 
 if __name__ == "__main__":
