@@ -24,11 +24,13 @@ S = {
     "momentum_comeback": 8,  # cours (domination 8+)
     "under_serre": 5,        # choix : « écart serré en 2e demie » = 5 points ou moins
     "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
+    "avance": 45,            # retard mesuré : ESPN 3:11 reçu quand le vrai match était à 2:30 (~40 s)
 }
 
-# Team Total : Bet365 ferme les lignes à 4:00. Avec le délai d'ESPN (~30 s), on alerte de 5:30 à 4:05.
-TT_FENETRE = (245, 330)   # secondes restantes
-TT_PRE = (331, 450)       # pré-alerte de 7:30 à 5:31
+# Toutes les fenêtres sont en temps RÉEL du match : le retard d'ESPN est compensé par S["avance"].
+# Team Total : Bet365 ferme ces lignes à 4:00, donc fenêtre de 5:00 à 4:05.
+TT_FENETRE = (245, 300)   # secondes restantes
+TT_PRE = (301, 420)       # pré-alerte de 7:00 à 5:01
 
 FENETRES = {4: (225, 270), 3: (165, 195), 2: (105, 135)}  # secondes restantes
 
@@ -215,7 +217,7 @@ def ncaab_tt_pre(g):
         (f"Pas de comeback adverse (momentum {t['nom']} {mom_adv:+d})", mom_adv < S["momentum_comeback"]),
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
-    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:30 (lignes fermées à 4:00)"
+    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:00 (lignes fermées à 4:00)"
     a = _alerte(g, "ttpre", "Pré-alerte Team Total Over", crit, ligne)
     a["pre"] = True
     return a
@@ -234,7 +236,7 @@ def ncaaw_tt_pre(g):
         (f"Momentum du 4e égal (écart de {mom})", mom <= S["ncaaw_momentum_max"]),
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
-    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:30 (lignes fermées à 4:00)"
+    ligne = f"Ouvre {m['nom']} Team Total dans Bet365 : la fenêtre ouvre à 5:00 (lignes fermées à 4:00)"
     a = _alerte(g, "wttpre", "Pré-alerte Team Total Over 4e quart", crit, ligne)
     a["pre"] = True
     return a
@@ -252,9 +254,19 @@ REGLES = {
 }
 
 
+def temps_reel(g):
+    """Copie de l'état avec le temps estimé du vrai match (ESPN a ~40 s de retard)."""
+    g2 = dict(g)
+    g2["sec_espn"] = g["sec"]
+    g2["sec"] = max(0, g["sec"] - S["avance"])
+    return g2
+
+
 def evaluer(g):
     """Retourne les alertes dont aucun critère n'est faux (les inconnus sont tolérés)."""
     out = []
+    if "sec_espn" not in g:
+        g = temps_reel(g)
     for f in REGLES[g["ligue"]]:
         a = f(g)
         if a and all(ok is not False for _, ok in a["criteres"]):
@@ -263,12 +275,15 @@ def evaluer(g):
 
 
 def message(g, a):
+    if "sec_espn" not in g:
+        g = temps_reel(g)
     a_, b_ = g["equipes"]
     mm, ss = divmod(int(g["sec"]), 60)
+    em, es = divmod(int(g["sec_espn"]), 60)
     per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
     lignes = [f"{'🟡' if a.get('pre') else '🏀'} {a['titre']} ({g['ligue'].upper()})",
-              f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · {mm}:{ss:02d} · {per}"
-              + (f" · source {g['source']}" if g.get("source") else "")]
+              f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
+              + (f" ({g.get('source', 'source')} {em}:{es:02d})" if S["avance"] else "")]
     for txt, ok in a["criteres"]:
         lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
     lignes.append("→ " + a["ligne"])
