@@ -1,1 +1,55 @@
+name: Alertes EDP
 
+on:
+  schedule:
+    # Saison NCAA (nov. à avril), heures en UTC : 11 h, 16 h 30 et 22 h (heure de l'Est)
+    - cron: "0 16 * 11,12,1,2,3,4 *"
+    - cron: "30 21 * 11,12,1,2,3,4 *"
+    - cron: "0 3 * 11,12,1,2,3,4 *"
+    # Le 1er de chaque mois : garde le projet actif (GitHub coupe les horaires après 60 jours sans activité)
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Quoi faire"
+        type: choice
+        options: [test-telegram, une-fois, surveiller]
+        default: test-telegram
+
+concurrency:
+  group: alertes-edp
+  cancel-in-progress: false
+
+jobs:
+  surveiller:
+    if: github.event.schedule != '0 12 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alertes
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in
+            test-telegram) python3 edp_alertes.py --test-telegram ;;
+            une-fois)      python3 edp_alertes.py --une-fois ;;
+            *)             python3 edp_alertes.py --duree 19800 --arret-auto ;;
+          esac
+
+  garder-actif:
+    if: github.event.schedule == '0 12 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u > garder_actif.txt
+          git config user.name "edp-alertes"
+          git config user.email "edp-alertes@users.noreply.github.com"
+          git add garder_actif.txt
+          git commit -m "Garder les alertes actives"
+          git push
