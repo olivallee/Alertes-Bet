@@ -1,0 +1,232 @@
+"""Critères des stratégies NCAAB / NCAAW (cours de L'École des Paris).
+
+Chaque fonction reçoit un état de match (dict) et retourne None ou une alerte :
+    {"cle": str, "titre": str, "criteres": [(texte, True/False/None)], "ligne": str}
+None = la stratégie ne s'applique pas à ce moment (hors fenêtre de temps).
+Un critère à None = donnée manquante, affiché « à vérifier ».
+
+État de match attendu :
+    ligue      "ncaab" ou "ncaaw"
+    id         identifiant du match
+    periode    numéro de période (NCAAB : 1-2 demies, NCAAW : 1-4 quarts, plus = prolongation)
+    sec        secondes restantes dans la période
+    equipes    [A, B] avec pour chacune :
+        nom, score, pts_per (points dans la période en cours),
+        fautes_per (fautes d'équipe dans la période en cours, ou None),
+        lf_pct (% au lancer franc dans le match, ou None), lf_tentes
+    possession nom de l'équipe qui a le ballon, ou None
+"""
+
+# Seuils (modifiables). Ceux marqués « choix » ne sont pas chiffrés dans le cours.
+S = {
+    "lf_min": 75,            # cours
+    "lf_tentes_min": 6,      # choix : sous 6 lancers tentés, le % n'est pas fiable
+    "momentum_comeback": 8,  # cours (domination 8+)
+    "under_serre": 5,        # choix : « écart serré en 2e demie » = 5 points ou moins
+    "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
+}
+
+FENETRES = {4: (225, 270), 3: (165, 195), 2: (105, 135)}  # secondes restantes
+
+
+def _fenetre(sec):
+    for m, (lo, hi) in FENETRES.items():
+        if lo <= sec <= hi:
+            return m
+    return None
+
+
+def _meneur(g):
+    a, b = g["equipes"]
+    return (a, b) if a["score"] >= b["score"] else (b, a)
+
+
+def _lf_ok(t):
+    if t.get("lf_pct") is None or (t.get("lf_tentes") or 0) < S["lf_tentes_min"]:
+        return None
+    return t["lf_pct"] >= S["lf_min"]
+
+
+def _ge(x, n):
+    return None if x is None else x >= n
+
+
+def _lt(x, n):
+    return None if x is None else x < n
+
+
+def _alerte(g, code, titre, crit, ligne, fen=""):
+    return {"cle": f"{g['ligue']}-{g['id']}-{code}-{fen}", "titre": titre, "criteres": crit, "ligne": ligne}
+
+
+# ---------------- NCAAB masculin (2e demie = période 2) ----------------
+
+def ncaab_tt_over(g):
+    if g["periode"] != 2 or not (225 <= g["sec"] <= 270):
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom_adv = t["pts_per"] - m["pts_per"]
+    crit = [
+        (f"Écart {ecart} (4 à 10)", 4 <= ecart <= 10),
+        (f"{m['nom']} en bonus ({t['fautes_per'] if t['fautes_per'] is not None else '?'} fautes adverses en 2e demie, 7+)", _ge(t["fautes_per"], 7)),
+        (f"{m['nom']} : {m['pts_per']} pts en 2e demie (30+)", m["pts_per"] >= 30),
+        (f"Pas de comeback adverse (momentum {t['nom']} {mom_adv:+d}, sous +{S['momentum_comeback']})", mom_adv < S["momentum_comeback"]),
+        (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
+    ]
+    ligne = f"{m['nom']} TT over entre {m['score'] + 7.5} et {m['score'] + 10.5} (il faut 8 à 11 pts)"
+    return _alerte(g, "tt", "Team Total Over", crit, ligne)
+
+
+def ncaab_gt_over(g):
+    fen = _fenetre(g["sec"])
+    if g["periode"] != 2 or fen is None:
+        return None
+    m, t = _meneur(g)
+    a, b = g["equipes"]
+    ecart = m["score"] - t["score"]
+    total = a["score"] + b["score"]
+    cible = {4: (18, 22), 3: (14, 16), 2: (10, 12)}[fen]
+    mom_adv = t["pts_per"] - m["pts_per"]
+    crit = [
+        (f"Écart {ecart} (4 à 10)", 4 <= ecart <= 10),
+        (f"{m['nom']} en bonus (7+ fautes adverses en 2e demie)", _ge(t["fautes_per"], 7)),
+        (f"Les deux à 30+ pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 30 and b["pts_per"] >= 30) if fen == 4 else (f"Points en 2e demie : {a['pts_per']} et {b['pts_per']}", True),
+        (f"Pas de comeback (momentum {t['nom']} {mom_adv:+d})", mom_adv < S["momentum_comeback"]),
+    ]
+    both = _ge(m["fautes_per"], 7)
+    extra = " · les deux en bonus = plus de value" if (both and _ge(t["fautes_per"], 7)) else ""
+    ligne = f"Game total over entre {total + cible[0] - 0.5} et {total + cible[1] - 0.5} (il faut {cible[0]} à {cible[1]} pts à {fen} min){extra}"
+    return _alerte(g, "gto", f"Game Total Over · {fen} min", crit, ligne, fen)
+
+
+def ncaab_gt_under(g):
+    fen = _fenetre(g["sec"])
+    if g["periode"] != 2 or fen is None:
+        return None
+    m, t = _meneur(g)
+    a, b = g["equipes"]
+    ecart = m["score"] - t["score"]
+    total = a["score"] + b["score"]
+    couvre = {4: 18, 3: 15, 2: 11}[fen]
+    diff_per = abs(a["pts_per"] - b["pts_per"])
+    crit = [
+        (f"Écart {ecart} (0 à 3 premium, ou 12+ blowout)", ecart <= 3 or ecart >= 12),
+        (f"Personne en bonus (moins de 6 fautes chacune : {a['fautes_per']} et {b['fautes_per']})", None if None in (a["fautes_per"], b["fautes_per"]) else (a["fautes_per"] < 6 and b["fautes_per"] < 6)),
+        (f"2e demie serrée (écart de {diff_per}, {S['under_serre']} ou moins)", diff_per <= S["under_serre"]),
+    ]
+    if fen == 4:
+        crit.append((f"Les deux sous 24 pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] < 24 and b["pts_per"] < 24))
+    ligne = f"Game total under {total + couvre + 0.5} ou plus (la ligne doit couvrir {couvre}+ pts) · vérifier le pace du shot clock"
+    return _alerte(g, "gtu", f"Game Total Under · {fen} min", crit, ligne, fen)
+
+
+def ncaab_spread_hack(g):
+    if g["periode"] != 2 or not (120 <= g["sec"] <= 240):
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom = m["pts_per"] - t["pts_per"]
+    poss = g.get("possession")
+    crit = [
+        (f"Écart {ecart} (4 à 10)", 4 <= ecart <= 10),
+        (f"{m['nom']} domine la 2e demie ({mom:+d}, 8+)", mom >= S["momentum_comeback"]),
+        (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
+        (f"Ballon à {m['nom']}" if poss else "Possession inconnue (idéalement ballon à l'équipe qui mène)", None if not poss else poss == m["nom"]),
+    ]
+    ligne = f"{m['nom']} handicap entre -2.5 et -6.5"
+    return _alerte(g, "hack", "Spread Hack", crit, ligne)
+
+
+def ncaab_ml_comeback(g):
+    if g["periode"] != 2 or g["sec"] < 120:
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom = t["pts_per"] - m["pts_per"]
+    if mom < S["momentum_comeback"]:
+        return None  # pas de domination : rien à surveiller
+    crit = [
+        (f"{t['nom']} domine la 2e demie ({mom:+d}, 8+)", True),
+        (f"Écart {ecart} (0 à 10)", ecart <= 10),
+    ]
+    if ecart <= 3:
+        ligne, code = f"{t['nom']} moneyline à 2.5+", "ml"
+    else:
+        ligne, code = f"{t['nom']} handicap +6.5 ou plus (sinon attendre un déficit de 0 à 3 pour la moneyline)", "sp"
+    return _alerte(g, "cb" + code, "Moneyline / Spread comeback", crit, ligne)
+
+
+# ---------------- NCAAW féminin (4e quart = période 4) ----------------
+
+def ncaaw_tt_over(g):
+    if g["periode"] != 4 or not (240 <= g["sec"] <= 300):
+        return None
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    mom = abs(m["pts_per"] - t["pts_per"])
+    crit = [
+        (f"Écart {ecart} (4 à 10, premium 5 à 8)", 4 <= ecart <= 10),
+        (f"{m['nom']} en bonus (5+ fautes adverses dans le quart)", _ge(t["fautes_per"], 5)),
+        (f"{m['nom']} : {m['pts_per']} pts au 4e (10+)", m["pts_per"] >= 10),
+        (f"Momentum du 4e égal (écart de {mom}, 7 = no good)", mom <= S["ncaaw_momentum_max"]),
+        (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
+    ]
+    ligne = f"{m['nom']} TT over entre {m['score'] + 5.5} et {m['score'] + 7.5} (il faut 6 à 8 pts)"
+    return _alerte(g, "wtt", "Team Total Over 4e quart", crit, ligne)
+
+
+def ncaaw_gt_over(g):
+    fen = _fenetre(g["sec"])
+    if g["periode"] != 4 or fen is None:
+        return None
+    m, t = _meneur(g)
+    a, b = g["equipes"]
+    ecart = m["score"] - t["score"]
+    total = a["score"] + b["score"]
+    cible = {4: (15, 17), 3: (12, 14), 2: (8, 10)}[fen]
+    mom_adv = t["pts_per"] - m["pts_per"]
+    crit = [
+        (f"Écart {ecart} (4 à 10, premium 5 à 8)", 4 <= ecart <= 10),
+        (f"{m['nom']} en bonus (5+ fautes adverses dans le quart)", _ge(t["fautes_per"], 5)),
+        (f"Les deux à 12+ pts au 4e ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 12 and b["pts_per"] >= 12),
+        (f"Pas de comeback (momentum {t['nom']} {mom_adv:+d})", mom_adv < 7),
+    ]
+    ligne = f"Game total over entre {total + cible[0] - 0.5} et {total + cible[1] - 0.5} (il faut {cible[0]} à {cible[1]} pts) · reload seulement si la ligne monte"
+    return _alerte(g, "wgto", f"Game Total Over · {fen} min", crit, ligne, fen)
+
+
+def _fmt_pct(t):
+    if t.get("lf_pct") is None:
+        return "n/d"
+    return f"{t['lf_pct']:.0f} % ({t.get('lf_tentes', 0)} tentés)"
+
+
+REGLES = {
+    "ncaab": [ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
+    "ncaaw": [ncaaw_tt_over, ncaaw_gt_over],
+}
+
+
+def evaluer(g):
+    """Retourne les alertes dont aucun critère n'est faux (les inconnus sont tolérés)."""
+    out = []
+    for f in REGLES[g["ligue"]]:
+        a = f(g)
+        if a and all(ok is not False for _, ok in a["criteres"]):
+            out.append(a)
+    return out
+
+
+def message(g, a):
+    a_, b_ = g["equipes"]
+    mm, ss = divmod(int(g["sec"]), 60)
+    per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
+    lignes = [f"🏀 {a['titre']} ({g['ligue'].upper()})",
+              f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · {mm}:{ss:02d} · {per}"
+              + (f" · source {g['source']}" if g.get("source") else "")]
+    for txt, ok in a["criteres"]:
+        lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
+    lignes.append("→ " + a["ligne"])
+    lignes.append("Vérifie la ligne dans Bet365 avant de miser.")
+    return "\n".join(lignes)
