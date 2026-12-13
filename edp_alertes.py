@@ -12,8 +12,9 @@ import json, os, re, sys, time, urllib.error, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from regles import evaluer, message
+from regles import evaluer, message, confiance
 import sofa
+import suivi
 
 ICI = Path(__file__).parent
 CONFIG = json.loads((ICI / "config.json").read_text(encoding="utf-8-sig"))
@@ -116,14 +117,15 @@ def trouver_chat_id():
     return None
 
 
-def telegram(texte):
+def telegram(texte, silencieux=False):
     tok, chat = CONFIG["telegram_token"].strip(), str(CONFIG.get("telegram_chat_id", "")).strip()
     if not chat_id_valide(chat):
         chat = trouver_chat_id()
         if not chat:
             return False
         CONFIG["telegram_chat_id"] = chat
-    data = urllib.parse.urlencode({"chat_id": chat, "text": texte}).encode()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": texte,
+                                   "disable_notification": "true" if silencieux else "false"}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data)
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
@@ -426,6 +428,10 @@ def passage(deja, verbeux=False):
             except Exception as e:
                 print(f"Telegram : échec ({e})")
             deja.add(al["cle"])
+            try:
+                suivi.enregistrer(g, al, confiance(al), maintenant().replace(tzinfo=None))
+            except Exception as e:
+                print(f"[suivi] alerte non enregistrée ({e})")
             nouvelles += 1
     return nouvelles
 
@@ -440,6 +446,14 @@ def argument(nom, defaut=None):
 
 
 def main():
+    if "--bilan" in sys.argv:
+        n = suivi.resoudre(get, lambda ligue: ESPN.format(s=SPORT[ligue], v="summary"))
+        print(f"[bilan] {n} alerte(s) résolue(s)")
+        jour = suivi.jour_de_match(maintenant().replace(tzinfo=None))
+        txt = suivi.bilan(jour)
+        print(txt)
+        telegram(txt, silencieux=True)
+        return
     if "--test-telegram" in sys.argv:
         sans_id = not chat_id_valide(CONFIG.get("telegram_chat_id"))
         txt = "✅ Alertes EDP : la connexion Telegram fonctionne."

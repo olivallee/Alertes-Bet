@@ -64,7 +64,7 @@ def _lt(x, n):
 
 def _alerte(g, code, titre, crit, ligne, fen="", bonus=None):
     return {"cle": f"{g['ligue']}-{g['id']}-{code}-{fen}", "titre": titre, "criteres": crit, "ligne": ligne,
-            "bonus": bonus or []}
+            "bonus": bonus or [], "code": code, "fen": str(fen)}
 
 
 def _pct(t, n):
