@@ -530,6 +530,19 @@ def nfl_te_rb_recept(g):
     return _alerte(g, "terb", "TE / RB receiving", crit, ligne, bonus=bonus)
 
 
+def ncaab_prolongation(g):
+    """Alerte d'information : un match NCAAB masculin entre en prolongation (une fois par prolongation)."""
+    if g["periode"] < 3:
+        return None
+    n = g["periode"] - 2
+    a, b = g["equipes"]
+    a_ = _alerte(g, "ot", f"Prolongation{'' if n == 1 else f' n° {n}'}", [],
+                 f"Match en prolongation ({a['nom']} {a['score']} – {b['score']} {b['nom']}) : regarde les lignes de l'OT dans Bet365",
+                 f"ot{n}")
+    a_["info"] = True
+    return a_
+
+
 REGLES_NFL = [nfl_fg_1h, nfl_tt_1h, nfl_under_quart, nfl_spread_quart, nfl_under_fin,
               nfl_premium_ml, nfl_qb_passes, nfl_rb_course, nfl_te_rb_recept]
 
@@ -547,7 +560,7 @@ def tableau_nfl(g):
 
 
 REGLES = {
-    "ncaab": [ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
+    "ncaab": [ncaab_prolongation, ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
     "ncaaw": [ncaaw_tt_pre, ncaaw_tt_over, ncaaw_gt_over],
     "nfl": REGLES_NFL,
 }
@@ -579,7 +592,10 @@ def tableau(g):
     """Fautes, points et % LF de chaque équipe (2e demie chez les gars, quart en cours chez les filles)."""
     if g["ligue"] == "nfl":
         return tableau_nfl(g)
-    per = "2e demie" if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
+    if g["ligue"] == "ncaab":
+        per = "2e demie" if g["periode"] == 2 else "prolongation (les fautes de la 2e demie comptent aussi pour le bonus)"
+    else:
+        per = f"{g['periode']}e quart"
     out = [f"📊 {per} :"]
     for t in g["equipes"]:
         f = "?" if t.get("fautes_per") is None else t["fautes_per"]
@@ -594,12 +610,12 @@ def message(g, a):
     a_, b_ = g["equipes"]
     mm, ss = divmod(int(g["sec"]), 60)
     em, es = divmod(int(g["sec_espn"]), 60)
-    per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{_e(g['periode'])} quart"
-    icone = "🟡" if a.get("pre") else ("🏈" if g["ligue"] == "nfl" else "🏀")
+    per = ("2e demie" if g["periode"] == 2 else ("prolongation" if g["periode"] == 3 else f"prolongation n° {g['periode'] - 2}")) if g["ligue"] == "ncaab" else f"{_e(g['periode'])} quart"
+    icone = "⏱️" if a.get("info") else ("🟡" if a.get("pre") else ("🏈" if g["ligue"] == "nfl" else "🏀"))
     lignes = [f"{icone} {a['titre']} ({g['ligue'].upper()})",
               f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
               + (f" ({g.get('source', 'source')} {em}:{es:02d}" + (", chrono arrêté" if g.get("horloge_arretee") else "") + ")" if S["avance"] else "")]
-    if not a.get("pre"):
+    if not a.get("pre") and not a.get("info"):
         n = confiance(a)
         lignes.insert(1, f"Confiance : {'⭐' * n}{'☆' * (5 - n)} ({n}/5)")
     lignes.extend(tableau(g))
@@ -610,5 +626,8 @@ def message(g, a):
             if ok:
                 lignes.append("⭐ " + txt)
     lignes.append("→ " + a["ligne"])
-    lignes.append("Pas encore le moment de miser : attends l'alerte 🏀." if a.get("pre") else "Vérifie la ligne dans Bet365 avant de miser.")
+    if a.get("pre"):
+        lignes.append("Pas encore le moment de miser : attends l'alerte 🏀.")
+    elif not a.get("info"):
+        lignes.append("Vérifie la ligne dans Bet365 avant de miser.")
     return "\n".join(lignes)

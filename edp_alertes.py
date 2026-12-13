@@ -293,7 +293,7 @@ def a_surveiller(ligue, m):
     if ligue == "nfl":
         return 1 <= m["periode"] <= 4
     if ligue == "ncaab":
-        return m["periode"] == 2 and m["sec"] <= 11 * 60
+        return (m["periode"] == 2 and m["sec"] <= 11 * 60) or m["periode"] >= 3   # 3+ = prolongation
     return m["periode"] == 4 and m["sec"] <= 6 * 60
 
 
