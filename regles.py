@@ -296,9 +296,260 @@ def _fmt_pct(t):
     return f"{t['lf_pct']:.0f} % ({t.get('lf_tentes', 0)} tentés)"
 
 
+# ---------------- NFL (cours du 18 août 2026) ----------------
+# État NFL : equipes [A, B] avec nom (abréviation), score, pts_q (points dans le quart en cours),
+#   pts_q1 (points au 1er quart), fg (field goals réussis dans le match, ou None), fg_1h (en 1re demie, ou None),
+#   timeouts ; possession (nom de l'équipe qui a le ballon, ou None) ; yds_td (verges jusqu'aux buts adverses
+#   pour l'équipe qui a le ballon, ou None) ; essai, distance, zone_rouge.
+
+ECARTS_FG = {0, 1, 2, 3, 4, 5, 6, 9, 10, 11}   # écarts où les deux équipes prennent le FG (cours)
+
+
+def _nfl_equipes(g):
+    a, b = g["equipes"]
+    poss = g.get("possession")
+    avec = next((t for t in g["equipes"] if t["nom"] == poss), None)
+    sans = next((t for t in g["equipes"] if t["nom"] != poss), None) if avec else None
+    return a, b, avec, sans
+
+
+def _pos(g):
+    """Texte de position : « sa 25 » / « la 40 adverse » / « le milieu »."""
+    y = g.get("yds_td")
+    if y is None:
+        return "position inconnue"
+    if y == 50:
+        return "au milieu (50)"
+    return f"sa {100 - y}" if y > 50 else f"la {y} adverse"
+
+
+def _e(n):
+    return f"{n}er" if n == 1 else f"{n}e"
+
+
+def _entre(y, lo, hi):
+    return None if y is None else lo <= y <= hi
+
+
+def nfl_fg_1h(g):
+    if g["periode"] != 2 or not (225 <= g["sec"] <= 270):
+        return None
+    a, b, _, _ = _nfl_equipes(g)
+    ecart = abs(a["score"] - b["score"])
+    fg = None if a.get("fg") is None or b.get("fg") is None else a["fg"] + b["fg"]
+    fg1 = None if a.get("fg_1h") is None or b.get("fg_1h") is None else a["fg_1h"] + b["fg_1h"]
+    crit = [
+        (f"Le match a déjà des field goals ({'?' if fg is None else fg})", None if fg is None else fg >= 1),
+        (f"Écart {ecart} : les deux prendraient le FG (0-6 ou 9-11)", ecart in ECARTS_FG),
+    ]
+    bonus = [
+        ("Les deux équipes ont déjà réussi un FG", bool(a.get("fg") and b.get("fg"))),
+        (f"Match serré : écart {ecart} (0 à 3)", ecart <= 3),
+        (f"Déjà {fg} FG dans le match (2+)", bool(fg and fg >= 2)),
+    ]
+    n = "X" if fg1 is None else f"{fg1 + 0.5}"
+    ligne = f"1st half over {n} field goals (gagne avec 1 FG), cote 2.5+ · vérifie que les deux kickers sont bons"
+    return _alerte(g, "fg1h", "Over field goal 1st half", crit, ligne, bonus=bonus)
+
+
+def nfl_tt_1h(g):
+    if g["periode"] != 2 or not (120 <= g["sec"] <= 600):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    # l'équipe visée : celle qui a le ballon, ou l'autre si celle-ci est dans la red zone (elle aura le ballon bientôt)
+    cible, autre = (sans, avec) if g.get("zone_rouge") and sans["pts_q1"] >= 7 and avec["pts_q1"] < 7 else (avec, sans)
+    ecart = cible["score"] - autre["score"]
+    crit = [
+        (f"Bonne game offensive au 1er quart : {cible['nom']} {cible['pts_q1']} pts (7+)", cible["pts_q1"] >= 7),
+        (f"{cible['nom']} a le ballon" if cible is avec else f"{autre['nom']} dans la red zone : {cible['nom']} aura le ballon bientôt", True),
+        (f"Écart {ecart:+d} : {cible['nom']} prendrait le FG", ecart >= -10),
+    ]
+    bonus = [
+        (f"Offensive en feu : {cible['pts_q1']} pts au 1er quart (10+)", cible["pts_q1"] >= 10),
+        (f"Déjà proche du FG range ({_pos(g)})", cible is avec and _entre(g.get("yds_td"), 0, 50) is True),
+        (f"{cible['nom']} a déjà réussi un FG (kicker en confiance)", bool(cible.get("fg"))),
+    ]
+    ligne = f"{cible['nom']} 1st half team total over {cible['score'] + 2.5} (gagne avec 1 FG) · vérifie le kicker"
+    return _alerte(g, f"tt1h{cible['nom']}", "TT over 1st half", crit, ligne, bonus=bonus)
+
+
+def nfl_under_quart(g):
+    if g["periode"] not in (1, 3) or not (210 <= g["sec"] <= 270):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    y = g.get("yds_td")
+    zone = None if y is None else (True if y >= 70 else (None if y >= 60 else False))
+    crit = [
+        (f"{avec['nom']} dans sa 30 ({_pos(g)}) · entre sa 30 et sa 40 = zone grise", zone),
+    ]
+    bonus = [
+        (f"{avec['nom']} mène le match (tempo)", avec["score"] > sans["score"]),
+        (f"Encore plus loin : {_pos(g)} (sa 20 et moins)", _entre(y, 80, 100) is True),
+        ("1er essai : il reste tout un drive à jouer", g.get("essai") == 1),
+    ]
+    ligne = f"Under du {_e(g['periode'])} quart / no next points, cote 1.7+ · plus de value si {avec['nom']} court beaucoup"
+    return _alerte(g, "underq", f"Under {_e(g['periode'])} quart", crit, ligne, f"q{g['periode']}", bonus)
+
+
+def nfl_spread_quart(g):
+    if g["periode"] not in (1, 3) or not (270 <= g["sec"] <= 330):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    y = g.get("yds_td")
+    ecart = avec["score"] - sans["score"]
+    crit = [
+        (f"{avec['nom']} entre le milieu et la 40 adverse ({_pos(g)})", _entre(y, 40, 50)),
+        (f"Bonne game offensive : {avec['nom']} {avec['score']} pts (7+)", avec["score"] >= 7),
+        (f"Écart {ecart:+d} : {avec['nom']} prendrait le FG", ecart >= -10),
+    ]
+    bonus = [
+        (f"Offensive en feu : {avec['score']} pts (14+)", avec["score"] >= 14),
+        ("1er essai : le drive est bien parti", g.get("essai") == 1),
+        (f"{avec['nom']} a déjà réussi un FG", bool(avec.get("fg"))),
+    ]
+    ligne = (f"{avec['nom']} team total du {_e(g['periode'])} quart over {avec['pts_q'] + 2.5}, "
+             f"ou handicap du quart qui couvre avec 1 FG")
+    return _alerte(g, "spq", f"Spread / TT {_e(g['periode'])} quart", crit, ligne, f"q{g['periode']}", bonus)
+
+
+def nfl_under_fin(g):
+    if g["periode"] != 4 or not (120 <= g["sec"] <= 300):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    ecart = avec["score"] - sans["score"]
+    y = g.get("yds_td")
+    if g["sec"] > 240:
+        zone, txt = _entre(y, 65, 100), "vers sa 35 et moins (5 min)"
+    elif g["sec"] > 150:
+        zone, txt = _entre(y, 50, 65), "entre sa 35 et le milieu (3-4 min)"
+    else:
+        zone, txt = _entre(y, 40, 50), "entre le milieu et la 40 adverse (2 min)"
+    crit = [
+        (f"{avec['nom']} mène ({ecart:+d}) et a le ballon", ecart >= 1),
+        (f"Position : {_pos(g)} · visé {txt}", zone),
+        (f"Pas de blowout (écart {ecart}, 17+ = attention)", None if ecart >= 17 else True),
+    ]
+    bonus = [
+        (f"Écart premium 1-2 ou 9-10-11 (1 FG à donner) : {ecart}", ecart in (1, 2, 9, 10, 11)),
+        (f"{sans['nom']} n'a plus de temps mort", sans.get("timeouts") == 0),
+        ("1er essai : il reste tout un drive à écouler", g.get("essai") == 1),
+    ]
+    ligne = ("Under game total : no next points si l'adversaire ne prendrait pas le FG, sinon couvrir 3 pts · "
+             f"bon RB pour closer chez {avec['nom']} ?")
+    return _alerte(g, "underfin", "Under fin de partie", crit, ligne, bonus=bonus)
+
+
+def nfl_premium_ml(g):
+    if g["periode"] != 4 or not (20 <= g["sec"] <= 180):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    deficit = sans["score"] - avec["score"]
+    y = g.get("yds_td")
+    if g["sec"] <= 60:
+        zone, cote = _entre(y, 40, 55), "1.7+"
+    elif g["sec"] >= 120:
+        zone, cote = _entre(y, 55, 70), "2.4+"
+    else:
+        zone, cote = _entre(y, 40, 70), "2.0+"
+    crit = [
+        (f"{avec['nom']} perd par 1 ou 2 ({deficit})", deficit in (1, 2)),
+        (f"{avec['nom']} a le ballon · {_pos(g)} (sa 30 et moins = trop loin)", zone),
+    ]
+    bonus = [
+        (f"Déjà proche du FG range ({_pos(g)})", _entre(y, 0, 45) is True),
+        (f"{avec['nom']} a encore des temps morts ({avec.get('timeouts')})", bool(avec.get("timeouts"))),
+        (f"{avec['nom']} a déjà réussi un FG (kicker en confiance)", bool(avec.get("fg"))),
+    ]
+    ligne = f"{avec['nom']} moneyline, cote {cote} · connais le range du kicker et le timing des essais"
+    return _alerte(g, "pml", "Premium Moneyline", crit, ligne, bonus=bonus)
+
+
+def nfl_qb_passes(g):
+    if g["periode"] != 4 or not (360 <= g["sec"] <= 420):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    deficit = sans["score"] - avec["score"]
+    crit = [
+        (f"{avec['nom']} perd de 2 possessions+ ({deficit}, 9+)", deficit >= 9),
+        (f"Urgence sans abandon ({deficit}, 24 et moins)", deficit <= 24),
+        (f"{avec['nom']} a le ballon", True),
+    ]
+    bonus = [
+        (f"Déficit de 9 à 16 : le match reste jouable", 9 <= deficit <= 16),
+        (f"Ballon loin des buts ({_pos(g)}) : beaucoup de jeux à venir", _entre(g.get("yds_td"), 60, 100) is True),
+    ]
+    ligne = f"QB {avec['nom']} over pass attempts (la ligne doit gagner avec 5-6 passes par possession potentielle)"
+    return _alerte(g, "qb", "QB pass attempts", crit, ligne, bonus=bonus)
+
+
+def nfl_rb_course(g):
+    if g["periode"] != 4 or not (330 <= g["sec"] <= 390):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    ecart = avec["score"] - sans["score"]
+    crit = [
+        (f"{avec['nom']} mène ({ecart:+d}) et a le ballon", ecart >= 1),
+    ]
+    bonus = [
+        (f"Avance de 4 à 16 : {avec['nom']} va écouler le temps", 4 <= ecart <= 16),
+        ("1er essai : tout un drive au sol à venir", g.get("essai") == 1),
+    ]
+    ligne = f"RB de confiance de {avec['nom']} over rush attempts ou rushing yards (celui qui ferme les matchs)"
+    return _alerte(g, "rb", "RB rush attempts / yards", crit, ligne, bonus=bonus)
+
+
+def nfl_te_rb_recept(g):
+    if not ((g["periode"] == 3 and g["sec"] <= 180) or (g["periode"] == 4 and g["sec"] >= 300)):
+        return None
+    a, b, avec, sans = _nfl_equipes(g)
+    if not avec:
+        return None
+    ecart = avec["score"] - sans["score"]
+    crit = [
+        (f"{avec['nom']} mène de 2 possessions max ({ecart:+d}, 1 à 16) et a le ballon", 1 <= ecart <= 16),
+    ]
+    bonus = [
+        (f"2e et long ou 3e essai : passe courte au TE / RB probable", (g.get("essai") == 2 and (g.get("distance") or 0) >= 7) or g.get("essai") == 3),
+    ]
+    ligne = (f"TE ou RB de {avec['nom']} qui capte bien dans ce match : over réceptions (1 pour gagner) "
+             "ou receiving yards (5 verges et moins pour gagner)")
+    return _alerte(g, "terb", "TE / RB receiving", crit, ligne, bonus=bonus)
+
+
+REGLES_NFL = [nfl_fg_1h, nfl_tt_1h, nfl_under_quart, nfl_spread_quart, nfl_under_fin,
+              nfl_premium_ml, nfl_qb_passes, nfl_rb_course, nfl_te_rb_recept]
+
+
+def tableau_nfl(g):
+    out = []
+    if g.get("possession"):
+        ess = f" · {_e(g['essai'])} & {g['distance']}" if g.get("essai") else ""
+        out.append(f"🏈 Ballon : {g['possession']} · {_pos(g)}{ess}" + (" · red zone" if g.get("zone_rouge") else ""))
+    for t in g["equipes"]:
+        fg = "" if t.get("fg") is None else f" · {t['fg']} FG"
+        to = "" if t.get("timeouts") is None else f" · {t['timeouts']} temps morts"
+        out.append(f"• {t['nom']} : {t['score']} pts ({t['pts_q']} ce quart){fg}{to}")
+    return out
+
+
 REGLES = {
     "ncaab": [ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
     "ncaaw": [ncaaw_tt_pre, ncaaw_tt_over, ncaaw_gt_over],
+    "nfl": REGLES_NFL,
 }
 
 
@@ -326,6 +577,8 @@ def evaluer(g):
 
 def tableau(g):
     """Fautes, points et % LF de chaque équipe (2e demie chez les gars, quart en cours chez les filles)."""
+    if g["ligue"] == "nfl":
+        return tableau_nfl(g)
     per = "2e demie" if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
     out = [f"📊 {per} :"]
     for t in g["equipes"]:
@@ -341,8 +594,9 @@ def message(g, a):
     a_, b_ = g["equipes"]
     mm, ss = divmod(int(g["sec"]), 60)
     em, es = divmod(int(g["sec_espn"]), 60)
-    per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
-    lignes = [f"{'🟡' if a.get('pre') else '🏀'} {a['titre']} ({g['ligue'].upper()})",
+    per = ("2e demie" if g["periode"] == 2 else f"période {g['periode']}") if g["ligue"] == "ncaab" else f"{_e(g['periode'])} quart"
+    icone = "🟡" if a.get("pre") else ("🏈" if g["ligue"] == "nfl" else "🏀")
+    lignes = [f"{icone} {a['titre']} ({g['ligue'].upper()})",
               f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
               + (f" ({g.get('source', 'source')} {em}:{es:02d}" + (", chrono arrêté" if g.get("horloge_arretee") else "") + ")" if S["avance"] else "")]
     if not a.get("pre"):

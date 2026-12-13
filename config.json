@@ -1,7 +1,7 @@
 {
   "telegram_token": "COLLE_ICI_LE_TOKEN_DE_TON_BOT",
   "telegram_chat_id": "COLLE_ICI_TON_CHAT_ID",
-  "ligues": ["ncaab", "ncaaw"],
+  "ligues": ["ncaab", "ncaaw", "nfl"],
   "sofascore": true,
   "intervalle_sec": 15,
   "intervalle_rapide_sec": 8

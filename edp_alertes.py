@@ -16,12 +16,38 @@ from regles import evaluer, message
 import sofa
 
 ICI = Path(__file__).parent
-CONFIG = json.loads((ICI / "config.json").read_text(encoding="utf-8"))
+CONFIG = json.loads((ICI / "config.json").read_text(encoding="utf-8-sig"))
 DEJA = ICI / "alertes_envoyees.json"
 # Sur GitHub, le token et le chat_id viennent des « secrets » (jamais écrits dans les fichiers)
 for cle, var in (("telegram_token", "TELEGRAM_TOKEN"), ("telegram_chat_id", "TELEGRAM_CHAT_ID")):
     if os.environ.get(var):
         CONFIG[cle] = os.environ[var]
+# Nettoyage : enlève espaces et caractères invisibles collés avec le token (copie depuis Telegram Web, Notes…)
+_tok = re.sub(r"[^0-9A-Za-z:_-]", "", str(CONFIG.get("telegram_token", "")))
+if _tok.lower().startswith("bot") and ":" in _tok:
+    _tok = _tok[3:]
+CONFIG["telegram_token"] = _tok
+CONFIG["telegram_chat_id"] = re.sub(r"[^0-9-]", "", str(CONFIG.get("telegram_chat_id", ""))) or str(CONFIG.get("telegram_chat_id", ""))
+
+
+def erreur_telegram(e):
+    """Explique en français une erreur renvoyée par Telegram."""
+    try:
+        desc = json.loads(e.read().decode("utf-8")).get("description", "")
+    except Exception:
+        desc = ""
+    tok = CONFIG["telegram_token"]
+    apercu = f"{tok[:4]}…{tok[-3:]} ({len(tok)} caractères)" if tok else "vide"
+    if e.code in (401, 404):
+        conseil = ("Telegram ne reconnaît pas ce token. Il doit ressembler à 1234567890:AAH… (environ 46 caractères). "
+                   "Si tu as fait « Revoke » dans BotFather, l'ancien token ne marche plus : prends le nouveau.")
+    elif e.code == 400 and "chat" in desc.lower():
+        conseil = "Le token est bon, mais le chat_id est mauvais. Mets les chiffres reçus de ton bot dans config.json."
+    elif e.code == 403:
+        conseil = "Le token est bon, mais le bot n'a pas le droit de t'écrire : envoie « allo » à ton bot."
+    else:
+        conseil = ""
+    return f"Erreur Telegram {e.code} {desc} · token lu : {apercu}. {conseil}"
 
 try:
     from zoneinfo import ZoneInfo
@@ -42,8 +68,9 @@ def log(txt):
     print(txt)
     JOURNAL.append(txt)
 
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/{s}/{v}"
-SPORT = {"ncaab": "mens-college-basketball", "ncaaw": "womens-college-basketball"}
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/{s}/{v}"
+SPORT = {"ncaab": "basketball/mens-college-basketball", "ncaaw": "basketball/womens-college-basketball",
+         "nfl": "football/nfl"}
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh) edp-alertes/1.0"}
 
 
@@ -78,8 +105,7 @@ def trouver_chat_id():
         with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=15) as r:
             d = json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        print(f"Telegram refuse le token (erreur {e.code}). Vérifie le secret TELEGRAM_TOKEN : "
-              "il doit ressembler à 7123456789:AAH..., sans espace ni le mot « bot » devant.")
+        print(erreur_telegram(e))
         return None
     for u in reversed(d.get("result", [])):
         m = u.get("message") or u.get("edited_message") or {}
@@ -99,8 +125,15 @@ def telegram(texte):
         CONFIG["telegram_chat_id"] = chat
     data = urllib.parse.urlencode({"chat_id": chat, "text": texte}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data)
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return r.status == 200
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        print(erreur_telegram(e))
+        return False
+    except urllib.error.URLError as e:
+        print(f"Impossible de joindre Telegram ({e.reason}). Vérifie la connexion internet du portable.")
+        return False
 
 
 # ---------------- lecture ESPN ----------------
@@ -117,7 +150,8 @@ def jours_espn():
 def evenements(ligue):
     vus, out = set(), []
     for jour in jours_espn():
-        d = get(ESPN.format(s=SPORT[ligue], v="scoreboard"), {"groups": 50, "limit": 500, "dates": jour})
+        params = {"limit": 500, "dates": jour} if ligue == "nfl" else {"groups": 50, "limit": 500, "dates": jour}
+        d = get(ESPN.format(s=SPORT[ligue], v="scoreboard"), params)
         for ev in d.get("events", []):
             if ev["id"] not in vus:
                 vus.add(ev["id"])
@@ -206,8 +240,58 @@ def etat_complet(ligue, m):
             "equipes": equipes, "possession": poss}
 
 
+def yds_td(texte, equipe_ballon):
+    """« KC 25 » + ballon à KC -> 75 verges des buts ; « LV 30 » + ballon à KC -> 30 ; « 50 » -> 50."""
+    m = re.search(r"([A-Za-z]{2,4})?\s*(\d{1,2})\s*$", (texte or "").strip())
+    if not m:
+        return None
+    cote, n = (m.group(1) or "").upper(), int(m.group(2))
+    if n == 50 or not cote:
+        return 50 if n == 50 else None
+    return 100 - n if cote == (equipe_ballon or "").upper() else n
+
+
+def etat_nfl(m):
+    """État d'un match NFL : scoreboard (situation) + résumé (field goals) au 2e quart seulement."""
+    comp = m["comp"]
+    sit = comp.get("situation") or {}
+    par_id, equipes = {}, []
+    for c in comp["competitors"]:
+        ls = c.get("linescores") or []
+        pts = lambda i: int(float(ls[i]["value"])) if len(ls) > i else 0
+        t = {"id": c["team"]["id"], "nom": c["team"].get("abbreviation") or c["team"].get("shortDisplayName"),
+             "score": int(c.get("score") or 0), "pts_q": pts(m["periode"] - 1), "pts_q1": pts(0),
+             "fg": None, "fg_1h": None, "domicile": c.get("homeAway") == "home"}
+        t["timeouts"] = sit.get("homeTimeouts" if t["domicile"] else "awayTimeouts")
+        par_id[t["id"]] = t
+        equipes.append(t)
+    if m["periode"] == 2:
+        try:
+            resume = get(ESPN.format(s=SPORT["nfl"], v="summary"), {"event": m["id"]})
+            for t in equipes:
+                t["fg"], t["fg_1h"] = 0, 0
+            for p in resume.get("scoringPlays") or []:
+                typ = p.get("type") or {}
+                if typ.get("abbreviation") == "FG" or "field goal" in (typ.get("text") or "").lower():
+                    t = par_id.get((p.get("team") or {}).get("id"))
+                    if t:
+                        t["fg"] += 1
+                        if ((p.get("period") or {}).get("number") or 0) <= 2:
+                            t["fg_1h"] += 1
+        except Exception as e:
+            print(f"[nfl] résumé {m['id']} illisible : {e}")
+    poss = par_id.get(sit.get("possession"))
+    return {"ligue": "nfl", "id": m["id"], "periode": m["periode"], "sec": m["sec"], "equipes": equipes,
+            "possession": poss["nom"] if poss else None,
+            "yds_td": yds_td(sit.get("possessionText"), poss["nom"]) if poss else None,
+            "essai": sit.get("down") if (sit.get("down") or 0) > 0 else None, "distance": sit.get("distance"),
+            "zone_rouge": bool(sit.get("isRedZone")), "source": "ESPN"}
+
+
 def a_surveiller(ligue, m):
     """On ne télécharge le détail que dans les minutes qui comptent."""
+    if ligue == "nfl":
+        return 1 <= m["periode"] <= 4
     if ligue == "ncaab":
         return m["periode"] == 2 and m["sec"] <= 11 * 60
     return m["periode"] == 4 and m["sec"] <= 6 * 60
@@ -283,7 +367,7 @@ def tous_les_etats(verbeux=False):
             if not a_surveiller(ligue, m):
                 continue
             try:
-                g = etat_complet(ligue, m)
+                g = etat_nfl(m) if ligue == "nfl" else etat_complet(ligue, m)
             except Exception as e:
                 print(f"[{ligue}] match ESPN {m['id']} illisible : {e}")
                 continue
@@ -325,7 +409,11 @@ def passage(deja, verbeux=False):
         DERNIERE_LECTURE[g["id"]] = (g["periode"], g["sec"])
         if g["sec"] <= 9 * 60:
             PROCHE["vrai"] = True
-        if verbeux:
+        if verbeux and g["ligue"] == "nfl":
+            a, b = g["equipes"]
+            log(f"  [NFL] {a['nom']} {a['score']}-{b['score']} {b['nom']} · Q{g['periode']} {int(g['sec'])}s · "
+                f"ballon {g.get('possession') or '?'} ({g.get('yds_td') if g.get('yds_td') is not None else '?'} vg des buts) · FG {a.get('fg')}/{b.get('fg')}")
+        elif verbeux:
             a, b = g["equipes"]
             log(f"  [{g['source']}] {a['nom']} {a['score']}-{b['score']} {b['nom']} · P{g['periode']} {int(g['sec'])}s · fautes {a['fautes_per']}/{b['fautes_per']}")
         for al in evaluer(g):
