@@ -62,8 +62,20 @@ def _lt(x, n):
     return None if x is None else x < n
 
 
-def _alerte(g, code, titre, crit, ligne, fen=""):
-    return {"cle": f"{g['ligue']}-{g['id']}-{code}-{fen}", "titre": titre, "criteres": crit, "ligne": ligne}
+def _alerte(g, code, titre, crit, ligne, fen="", bonus=None):
+    return {"cle": f"{g['ligue']}-{g['id']}-{code}-{fen}", "titre": titre, "criteres": crit, "ligne": ligne,
+            "bonus": bonus or []}
+
+
+def _pct(t, n):
+    return t.get("lf_pct") is not None and (t.get("lf_tentes") or 0) >= S["lf_tentes_min"] and t["lf_pct"] >= n
+
+
+def confiance(a):
+    """1 à 5 étoiles. Tous les critères cochés = 3. +1 par atout (max 5), -1 par critère à vérifier (min 1)."""
+    inconnus = sum(1 for _, ok in a["criteres"] if ok is None)
+    atouts = sum(1 for _, ok in a.get("bonus", []) if ok)
+    return max(1, min(5, 3 + atouts - inconnus))
 
 
 # ---------------- NCAAB masculin (2e demie = période 2) ----------------
@@ -82,7 +94,12 @@ def ncaab_tt_over(g):
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
     ligne = f"{m['nom']} TT over entre {m['score'] + 7.5} et {m['score'] + 10.5} (il faut 8 à 11 pts) · VITE : lignes fermées à 4:00"
-    return _alerte(g, "tt", "Team Total Over", crit, ligne)
+    bonus = [
+        (f"Double bonus : {t['fautes_per']} fautes adverses (10+, 2 lancers à chaque faute)", _ge(t["fautes_per"], 10)),
+        (f"{m['nom']} très chaud : {m['pts_per']} pts en 2e demie (35+)", m["pts_per"] >= 35),
+        (f"Très bon aux LF : {_fmt_pct(m)} (80 %+)", _pct(m, 80)),
+    ]
+    return _alerte(g, "tt", "Team Total Over", crit, ligne, bonus=bonus)
 
 
 def ncaab_gt_over(g):
@@ -104,7 +121,12 @@ def ncaab_gt_over(g):
     both = _ge(m["fautes_per"], 7)
     extra = " · les deux en bonus = plus de value" if (both and _ge(t["fautes_per"], 7)) else ""
     ligne = f"Game total over entre {total + cible[0] - 0.5} et {total + cible[1] - 0.5} (il faut {cible[0]} à {cible[1]} pts à {fen} min){extra}"
-    return _alerte(g, "gto", f"Game Total Over · {fen} min", crit, ligne, fen)
+    bonus = [
+        ("Les deux équipes en bonus (cours : plus de value)", bool(both and _ge(t["fautes_per"], 7))),
+        ("Double bonus d'un côté (10+ fautes)", bool(_ge(t["fautes_per"], 10) or _ge(m["fautes_per"], 10))),
+        (f"Match qui score : les deux à 35+ en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 35 and b["pts_per"] >= 35),
+    ]
+    return _alerte(g, "gto", f"Game Total Over · {fen} min", crit, ligne, fen, bonus)
 
 
 def ncaab_gt_under(g):
@@ -125,7 +147,12 @@ def ncaab_gt_under(g):
     if fen == 4:
         crit.append((f"Les deux sous 24 pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] < 24 and b["pts_per"] < 24))
     ligne = f"Game total under {total + couvre + 0.5} ou plus (la ligne doit couvrir {couvre}+ pts) · vérifier le pace du shot clock"
-    return _alerte(g, "gtu", f"Game Total Under · {fen} min", crit, ligne, fen)
+    bonus = [
+        (f"Écart premium de 0 à 3 (cours) : {ecart}", ecart <= 3),
+        (f"Très peu de fautes (3 ou moins chacune : {a['fautes_per']} et {b['fautes_per']})", None not in (a["fautes_per"], b["fautes_per"]) and a["fautes_per"] <= 3 and b["fautes_per"] <= 3),
+        (f"Match lent : les deux sous 20 pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] < 20 and b["pts_per"] < 20),
+    ]
+    return _alerte(g, "gtu", f"Game Total Under · {fen} min", crit, ligne, fen, bonus)
 
 
 def ncaab_spread_hack(g):
@@ -142,7 +169,12 @@ def ncaab_spread_hack(g):
         (f"Ballon à {m['nom']}" if poss else "Possession inconnue (idéalement ballon à l'équipe qui mène)", None if not poss else poss == m["nom"]),
     ]
     ligne = f"{m['nom']} handicap entre -2.5 et -6.5"
-    return _alerte(g, "hack", "Spread Hack", crit, ligne)
+    bonus = [
+        (f"Domination forte : {mom:+d} en 2e demie (12+)", mom >= 12),
+        (f"Très bon aux LF : {_fmt_pct(m)} (80 %+)", _pct(m, 80)),
+        (f"Écart confortable de 6 à 10 : {ecart}", 6 <= ecart <= 10),
+    ]
+    return _alerte(g, "hack", "Spread Hack", crit, ligne, bonus=bonus)
 
 
 def ncaab_ml_comeback(g):
@@ -161,7 +193,12 @@ def ncaab_ml_comeback(g):
         ligne, code = f"{t['nom']} moneyline à 2.5+", "ml"
     else:
         ligne, code = f"{t['nom']} handicap +6.5 ou plus (sinon attendre un déficit de 0 à 3 pour la moneyline)", "sp"
-    return _alerte(g, "cb" + code, "Moneyline / Spread comeback", crit, ligne)
+    bonus = [
+        (f"Domination forte : {mom:+d} en 2e demie (12+)", mom >= 12),
+        (f"Beaucoup de temps pour finir le comeback ({g['sec'] // 60} min, 6+)", g["sec"] >= 360),
+        (f"Déficit de 0 à 3 : moneyline (cours)", ecart <= 3),
+    ]
+    return _alerte(g, "cb" + code, "Moneyline / Spread comeback", crit, ligne, bonus=bonus)
 
 
 # ---------------- NCAAW féminin (4e quart = période 4) ----------------
@@ -180,7 +217,12 @@ def ncaaw_tt_over(g):
         (f"LF {m['nom']} {_fmt_pct(m)} (75 %+)", _lf_ok(m)),
     ]
     ligne = f"{m['nom']} TT over entre {m['score'] + 5.5} et {m['score'] + 7.5} (il faut 6 à 8 pts) · VITE : lignes fermées à 4:00"
-    return _alerte(g, "wtt", "Team Total Over 4e quart", crit, ligne)
+    bonus = [
+        (f"Écart premium de 5 à 8 (cours) : {ecart}", 5 <= ecart <= 8),
+        (f"{m['nom']} très chaude : {m['pts_per']} pts au 4e (14+)", m["pts_per"] >= 14),
+        (f"Très bonne aux LF : {_fmt_pct(m)} (80 %+)", _pct(m, 80)),
+    ]
+    return _alerte(g, "wtt", "Team Total Over 4e quart", crit, ligne, bonus=bonus)
 
 
 def ncaaw_gt_over(g):
@@ -200,7 +242,12 @@ def ncaaw_gt_over(g):
         (f"Pas de comeback (momentum {t['nom']} {mom_adv:+d})", mom_adv < 7),
     ]
     ligne = f"Game total over entre {total + cible[0] - 0.5} et {total + cible[1] - 0.5} (il faut {cible[0]} à {cible[1]} pts) · reload seulement si la ligne monte"
-    return _alerte(g, "wgto", f"Game Total Over · {fen} min", crit, ligne, fen)
+    bonus = [
+        (f"Écart premium de 5 à 8 (cours) : {ecart}", 5 <= ecart <= 8),
+        ("Les deux équipes en bonus (5+ fautes chacune)", bool(_ge(t["fautes_per"], 5) and _ge(m["fautes_per"], 5))),
+        (f"Match qui score : les deux à 15+ au 4e ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 15 and b["pts_per"] >= 15),
+    ]
+    return _alerte(g, "wgto", f"Game Total Over · {fen} min", crit, ligne, fen, bonus)
 
 
 # ---------------- Pré-alertes : 1 à 2 min avant la fenêtre, pour ouvrir Bet365 à l'avance ----------------
@@ -287,8 +334,15 @@ def message(g, a):
     lignes = [f"{'🟡' if a.get('pre') else '🏀'} {a['titre']} ({g['ligue'].upper()})",
               f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
               + (f" ({g.get('source', 'source')} {em}:{es:02d}" + (", chrono arrêté" if g.get("horloge_arretee") else "") + ")" if S["avance"] else "")]
+    if not a.get("pre"):
+        n = confiance(a)
+        lignes.insert(1, f"Confiance : {'⭐' * n}{'☆' * (5 - n)} ({n}/5)")
     for txt, ok in a["criteres"]:
         lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
+    if not a.get("pre"):
+        for txt, ok in a.get("bonus", []):
+            if ok:
+                lignes.append("⭐ " + txt)
     lignes.append("→ " + a["ligne"])
     lignes.append("Pas encore le moment de miser : attends l'alerte 🏀." if a.get("pre") else "Vérifie la ligne dans Bet365 avant de miser.")
     return "\n".join(lignes)
