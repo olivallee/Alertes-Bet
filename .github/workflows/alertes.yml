@@ -5,6 +5,8 @@ on:
     # Saisons NFL + NCAA (sept. à avril) : un départ chaque heure de 10 h à 2 h (heure de l'Est).
     # Si une session tourne déjà, la suivante attend; si GitHub en saute une, la suivante prend le relais.
     - cron: "17 0-7,15-23 * 9,10,11,12,1,2,3,4 *"
+    # Bilan de la journée : vers 3 h 15 du matin (heure de l'Est), une fois les matchs terminés
+    - cron: "13 8 * 9,10,11,12,1,2,3,4 *"
     # Le 1er de chaque mois : garde le projet actif (GitHub coupe les horaires après 60 jours sans activité)
     - cron: "0 12 1 * *"
   workflow_dispatch:
@@ -12,7 +14,7 @@ on:
       mode:
         description: "Quoi faire"
         type: choice
-        options: [test-telegram, une-fois, surveiller]
+        options: [test-telegram, une-fois, surveiller, bilan]
         default: test-telegram
 
 concurrency:
@@ -24,19 +26,37 @@ jobs:
     if: github.event.schedule != '0 12 1 * *'
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Alertes
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ inputs.mode }}
+          HORAIRE: ${{ github.event.schedule }}
         run: |
+          if [ "$HORAIRE" = "13 8 * 9,10,11,12,1,2,3,4 *" ]; then MODE=bilan; fi
           case "$MODE" in
             test-telegram) python3 edp_alertes.py --test-telegram ;;
             une-fois)      python3 edp_alertes.py --une-fois ;;
+            bilan)         python3 edp_alertes.py --bilan ;;
             *)             python3 edp_alertes.py --duree 19800 --arret-auto ;;
           esac
+      - name: Sauvegarder les résultats
+        if: always()
+        run: |
+          [ -f resultats.json ] || exit 0
+          git config user.name "edp-alertes"
+          git config user.email "edp-alertes@users.noreply.github.com"
+          git add resultats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Résultats des alertes"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
 
   garder-actif:
     if: github.event.schedule == '0 12 1 * *'
