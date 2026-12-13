@@ -543,6 +543,35 @@ def ncaab_prolongation(g):
     return a_
 
 
+def ncaab_ot_over(g):
+    """Over en prolongation : l'équipe qui perd par 6 à 10 foule à chaque possession. Bet365 ferme la ligne à 1:30."""
+    if g["periode"] < 3 or not (95 <= g["sec"] <= 180):
+        return None
+    n = g["periode"] - 2
+    m, t = _meneur(g)
+    ecart = m["score"] - t["score"]
+    total = m["score"] + t["score"]
+    if 6 <= ecart <= 10:
+        mise, code, ok = "bet complet (4 à 5U)", "otover", True
+    elif ecart == 5:
+        mise, code, ok = "écart de 5 : mise à décider (pas dans tes notes)", "otover5", None
+    elif 1 <= ecart <= 4:
+        mise, code, ok = "1U maximum (écart de 4 et moins)", "otover1u", None
+    else:
+        return None
+    crit = [
+        (f"Écart {ecart} (6 à 10 · {t['nom']} va fouler à chaque possession)" if ok else
+         f"Écart {ecart} : sous la zone de 6 à 10, mise réduite", ok),
+        ("Avant 1:30 : Bet365 ferme la ligne à 1:30", True),
+    ]
+    bonus = [
+        (f"{m['nom']} bon aux LF : {_fmt_pct(m)} (75 %+), c'est lui qui va tirer", _lf_ok(m)),
+        (f"Écart de 7 à 9 : {t['nom']} doit absolument fouler", 7 <= ecart <= 9),
+    ]
+    ligne = f"Game total over {total + 7.5} environ (gagne avec ~8 pts en 1:30) · mise : {mise} · VITE : ligne fermée à 1:30"
+    return _alerte(g, code, f"Over prolongation{'' if n == 1 else f' n° {n}'}", crit, ligne, f"ot{n}", bonus)
+
+
 REGLES_NFL = [nfl_fg_1h, nfl_tt_1h, nfl_under_quart, nfl_spread_quart, nfl_under_fin,
               nfl_premium_ml, nfl_qb_passes, nfl_rb_course, nfl_te_rb_recept]
 
@@ -560,7 +589,7 @@ def tableau_nfl(g):
 
 
 REGLES = {
-    "ncaab": [ncaab_prolongation, ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
+    "ncaab": [ncaab_prolongation, ncaab_ot_over, ncaab_tt_pre, ncaab_tt_over, ncaab_gt_over, ncaab_gt_under, ncaab_spread_hack, ncaab_ml_comeback],
     "ncaaw": [ncaaw_tt_pre, ncaaw_tt_over, ncaaw_gt_over],
     "nfl": REGLES_NFL,
 }
