@@ -324,6 +324,17 @@ def evaluer(g):
     return out
 
 
+def tableau(g):
+    """Fautes, points et % LF de chaque équipe (2e demie chez les gars, quart en cours chez les filles)."""
+    per = "2e demie" if g["ligue"] == "ncaab" else f"{g['periode']}e quart"
+    out = [f"📊 {per} :"]
+    for t in g["equipes"]:
+        f = "?" if t.get("fautes_per") is None else t["fautes_per"]
+        lf = "n/d" if t.get("lf_pct") is None else f"{t['lf_pct']:.0f} % ({t.get('lf_tentes', 0)} tentés, match)"
+        out.append(f"• {t['nom']} : {t['pts_per']} pts · {f} fautes · LF {lf}")
+    return out
+
+
 def message(g, a):
     if "sec_espn" not in g:
         g = temps_reel(g)
@@ -337,6 +348,7 @@ def message(g, a):
     if not a.get("pre"):
         n = confiance(a)
         lignes.insert(1, f"Confiance : {'⭐' * n}{'☆' * (5 - n)} ({n}/5)")
+    lignes.extend(tableau(g))
     for txt, ok in a["criteres"]:
         lignes.append(("✅ " if ok else "⚠️ à vérifier : ") + txt)
     if not a.get("pre"):
