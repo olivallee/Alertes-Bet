@@ -1,1 +1,466 @@
-[]
+[
+ {
+  "cle": "ncaab-401920698-gto-2",
+  "date": "2026-12-13",
+  "heure": "17:55",
+  "ligue": "ncaab",
+  "event": "401920698",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Vermont 66-75 Northeastern",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 151.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873118-underq-q3",
+  "date": "2026-12-13",
+  "heure": "18:05",
+  "ligue": "nfl",
+  "event": "401873118",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "LV 12-21 LAC",
+  "etoiles": 2,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 6
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920712-otover1u-ot1",
+  "date": "2026-12-13",
+  "heure": "18:08",
+  "ligue": "ncaab",
+  "event": "401920712",
+  "code": "otover1u",
+  "strategie": "Over prolongation",
+  "match": "E Kentucky 81-85 Lipscomb",
+  "etoiles": 2,
+  "reference": {
+   "type": "total_over",
+   "ligne": 173.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920712-otover5-ot1",
+  "date": "2026-12-13",
+  "heure": "18:08",
+  "ligue": "ncaab",
+  "event": "401920712",
+  "code": "otover5",
+  "strategie": "Over prolongation",
+  "match": "E Kentucky 83-88 Lipscomb",
+  "etoiles": 2,
+  "reference": {
+   "type": "total_over",
+   "ligne": 178.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873118-terb-",
+  "date": "2026-12-13",
+  "heure": "18:09",
+  "ligue": "nfl",
+  "event": "401873118",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "LV 12-21 LAC",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920712-otover-ot1",
+  "date": "2026-12-13",
+  "heure": "18:09",
+  "ligue": "ncaab",
+  "event": "401920712",
+  "code": "otover",
+  "strategie": "Over prolongation",
+  "match": "E Kentucky 83-91 Lipscomb",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 181.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401919789-cbsp-",
+  "date": "2026-12-13",
+  "heure": "18:20",
+  "ligue": "ncaab",
+  "event": "401919789",
+  "code": "cbsp",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Fairfield 64-55 Le Moyne",
+  "etoiles": 4,
+  "reference": {
+   "type": "marge",
+   "equipe": "2330",
+   "nom": "Le Moyne",
+   "ligne": -6.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873120-underq-q3",
+  "date": "2026-12-13",
+  "heure": "18:26",
+  "ligue": "nfl",
+  "event": "401873120",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "SF 24-9 LAR",
+  "etoiles": 2,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 10
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920712-otover1u-ot2",
+  "date": "2026-12-13",
+  "heure": "18:27",
+  "ligue": "ncaab",
+  "event": "401920712",
+  "code": "otover1u",
+  "strategie": "Over prolongation n° 2",
+  "match": "E Kentucky 98-99 Lipscomb",
+  "etoiles": 2,
+  "reference": {
+   "type": "total_over",
+   "ligne": 204.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921421-cbml-",
+  "date": "2026-12-13",
+  "heure": "18:30",
+  "ligue": "ncaab",
+  "event": "401921421",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "North Texas 63-66 Texas St",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "249",
+   "nom": "North Texas"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873120-terb-",
+  "date": "2026-12-13",
+  "heure": "18:31",
+  "ligue": "nfl",
+  "event": "401873120",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "SF 24-9 LAR",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873121-spq-q3",
+  "date": "2026-12-13",
+  "heure": "18:31",
+  "ligue": "nfl",
+  "event": "401873121",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "SEA 24-10 NYG",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "26",
+   "nom": "SEA",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873118-rb-",
+  "date": "2026-12-13",
+  "heure": "18:36",
+  "ligue": "nfl",
+  "event": "401873118",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "LV 12-27 LAC",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873118-qb-",
+  "date": "2026-12-13",
+  "heure": "18:36",
+  "ligue": "nfl",
+  "event": "401873118",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "LV 12-27 LAC",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873121-terb-",
+  "date": "2026-12-13",
+  "heure": "18:37",
+  "ligue": "nfl",
+  "event": "401873121",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "SEA 24-10 NYG",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921421-gto-2",
+  "date": "2026-12-13",
+  "heure": "18:41",
+  "ligue": "ncaab",
+  "event": "401921421",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "North Texas 68-74 Texas St",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 152.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873120-qb-",
+  "date": "2026-12-13",
+  "heure": "18:54",
+  "ligue": "nfl",
+  "event": "401873120",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "SF 27-9 LAR",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920352-gto-3",
+  "date": "2026-12-13",
+  "heure": "18:54",
+  "ligue": "ncaab",
+  "event": "401920352",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Sacramento St 61-67 Pepperdine",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 142.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920352-gto-2",
+  "date": "2026-12-13",
+  "heure": "18:55",
+  "ligue": "ncaab",
+  "event": "401920352",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Sacramento St 63-67 Pepperdine",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 140.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873118-underfin-",
+  "date": "2026-12-13",
+  "heure": "18:58",
+  "ligue": "nfl",
+  "event": "401873118",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "LV 18-41 LAC",
+  "etoiles": 2,
+  "reference": {
+   "type": "sans_points",
+   "total": 59
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873120-underfin-",
+  "date": "2026-12-13",
+  "heure": "19:05",
+  "ligue": "nfl",
+  "event": "401873120",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "SF 27-12 LAR",
+  "etoiles": 3,
+  "reference": {
+   "type": "sans_points",
+   "total": 39
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873121-rb-",
+  "date": "2026-12-13",
+  "heure": "19:16",
+  "ligue": "nfl",
+  "event": "401873121",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "SEA 38-10 NYG",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401919707-wgto-4",
+  "date": "2026-12-13",
+  "heure": "20:00",
+  "ligue": "ncaaw",
+  "event": "401919707",
+  "code": "wgto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Butler 63-54 Indiana St",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 132.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-underq-q1",
+  "date": "2026-12-13",
+  "heure": "20:55",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "GB 3-7 BUF",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 10
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-tt1hBUF-",
+  "date": "2026-12-13",
+  "heure": "21:29",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "tt1hBUF",
+  "strategie": "TT over 1st half",
+  "match": "GB 10-7 BUF",
+  "etoiles": 3,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "2",
+   "nom": "BUF",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-fg1h-",
+  "date": "2026-12-13",
+  "heure": "21:38",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "GB 17-7 BUF",
+  "etoiles": 3,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-spq-q3",
+  "date": "2026-12-13",
+  "heure": "22:38",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "GB 30-20 BUF",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "9",
+   "nom": "GB",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-terb-",
+  "date": "2026-12-13",
+  "heure": "22:42",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "GB 30-20 BUF",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-qb-",
+  "date": "2026-12-13",
+  "heure": "23:11",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "GB 37-27 BUF",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873122-rb-",
+  "date": "2026-12-13",
+  "heure": "23:17",
+  "ligue": "nfl",
+  "event": "401873122",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "GB 37-34 BUF",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ }
+]
