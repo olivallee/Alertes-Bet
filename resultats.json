@@ -482,5 +482,55 @@
   "etoiles": 3,
   "reference": null,
   "statut": "non suivi"
+ },
+ {
+  "cle": "ncaab-401922235-tt-",
+  "date": "2026-12-14",
+  "heure": "12:50",
+  "ligue": "ncaab",
+  "event": "401922235",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Sacred Heart 70-74 Queens",
+  "etoiles": 5,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2511",
+   "nom": "Queens",
+   "ligne": 83.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401922235-gto-4",
+  "date": "2026-12-14",
+  "heure": "12:50",
+  "ligue": "ncaab",
+  "event": "401922235",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Sacred Heart 70-74 Queens",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 163.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401922235-gto-3",
+  "date": "2026-12-14",
+  "heure": "12:54",
+  "ligue": "ncaab",
+  "event": "401922235",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Sacred Heart 74-80 Queens",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 168.5
+  },
+  "statut": "en attente"
  }
 ]
