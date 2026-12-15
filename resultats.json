@@ -754,5 +754,21 @@
   },
   "statut": "gagné",
   "final": "83 – 81"
+ },
+ {
+  "cle": "ncaab-401926119-gtu-2",
+  "date": "2026-12-15",
+  "heure": "13:31",
+  "ligue": "ncaab",
+  "event": "401926119",
+  "code": "gtu",
+  "strategie": "Game Total Under · 2 min",
+  "match": "Samford 80-48 Bryan",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_under",
+   "ligne": 139.5
+  },
+  "statut": "en attente"
  }
 ]
