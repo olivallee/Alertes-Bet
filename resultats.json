@@ -499,7 +499,8 @@
    "nom": "Queens",
    "ligne": 83.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "85 – 89"
  },
  {
   "cle": "ncaab-401922235-gto-4",
@@ -515,7 +516,8 @@
    "type": "total_over",
    "ligne": 163.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "85 – 89"
  },
  {
   "cle": "ncaab-401922235-gto-3",
@@ -531,7 +533,8 @@
    "type": "total_over",
    "ligne": 168.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "85 – 89"
  },
  {
   "cle": "nfl-401873123-terb-",
@@ -544,7 +547,7 @@
   "match": "JAX 17-9 PIT",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "ncaab-401924924-tt-",
@@ -562,7 +565,8 @@
    "nom": "Wyoming",
    "ligne": 81.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401924924-hack-",
@@ -580,7 +584,8 @@
    "nom": "Wyoming",
    "ligne": 4.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401924924-gto-3",
@@ -596,7 +601,8 @@
    "type": "total_over",
    "ligne": 154.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401924924-gto-2",
@@ -612,7 +618,8 @@
    "type": "total_over",
    "ligne": 158.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401917573-gto-3",
@@ -628,7 +635,8 @@
    "type": "total_over",
    "ligne": 172.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "86 – 84"
  },
  {
   "cle": "ncaab-401917573-gto-2",
@@ -644,7 +652,8 @@
    "type": "total_over",
    "ligne": 170.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "86 – 84"
  },
  {
   "cle": "nfl-401873123-qb-",
@@ -657,7 +666,7 @@
   "match": "JAX 27-9 PIT",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873123-underfin-",
@@ -673,7 +682,8 @@
    "type": "sans_points",
    "total": 36
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "27 – 9"
  },
  {
   "cle": "ncaab-401921737-tt-",
@@ -691,7 +701,8 @@
    "nom": "Oregon St",
    "ligne": 80.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "83 – 81"
  },
  {
   "cle": "ncaab-401921737-gto-4",
@@ -707,7 +718,8 @@
    "type": "total_over",
    "ligne": 160.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "83 – 81"
  },
  {
   "cle": "ncaab-401921737-gto-3",
@@ -723,7 +735,8 @@
    "type": "total_over",
    "ligne": 155.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "83 – 81"
  },
  {
   "cle": "ncaab-401921737-gto-2",
@@ -739,6 +752,7 @@
    "type": "total_over",
    "ligne": 160.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "83 – 81"
  }
 ]
