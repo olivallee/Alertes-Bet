@@ -532,5 +532,213 @@
    "ligne": 168.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873123-terb-",
+  "date": "2026-12-14",
+  "heure": "22:19",
+  "ligue": "nfl",
+  "event": "401873123",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "JAX 17-9 PIT",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924924-tt-",
+  "date": "2026-12-14",
+  "heure": "22:23",
+  "ligue": "ncaab",
+  "event": "401924924",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Wyoming 72-63 Winthrop",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2751",
+   "nom": "Wyoming",
+   "ligne": 81.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924924-hack-",
+  "date": "2026-12-14",
+  "heure": "22:24",
+  "ligue": "ncaab",
+  "event": "401924924",
+  "code": "hack",
+  "strategie": "Spread Hack",
+  "match": "Wyoming 72-63 Winthrop",
+  "etoiles": 3,
+  "reference": {
+   "type": "marge",
+   "equipe": "2751",
+   "nom": "Wyoming",
+   "ligne": 4.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924924-gto-3",
+  "date": "2026-12-14",
+  "heure": "22:26",
+  "ligue": "ncaab",
+  "event": "401924924",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Wyoming 75-65 Winthrop",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 154.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924924-gto-2",
+  "date": "2026-12-14",
+  "heure": "22:30",
+  "ligue": "ncaab",
+  "event": "401924924",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Wyoming 77-71 Winthrop",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 158.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917573-gto-3",
+  "date": "2026-12-14",
+  "heure": "22:47",
+  "ligue": "ncaab",
+  "event": "401917573",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "McNeese 83-75 Santa Clara",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 172.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917573-gto-2",
+  "date": "2026-12-14",
+  "heure": "22:50",
+  "ligue": "ncaab",
+  "event": "401917573",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "McNeese 83-77 Santa Clara",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 170.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873123-qb-",
+  "date": "2026-12-14",
+  "heure": "22:51",
+  "ligue": "nfl",
+  "event": "401873123",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "JAX 27-9 PIT",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873123-underfin-",
+  "date": "2026-12-14",
+  "heure": "22:58",
+  "ligue": "nfl",
+  "event": "401873123",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "JAX 27-9 PIT",
+  "etoiles": 2,
+  "reference": {
+   "type": "sans_points",
+   "total": 36
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921737-tt-",
+  "date": "2026-12-14",
+  "heure": "23:48",
+  "ligue": "ncaab",
+  "event": "401921737",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Oregon St 71-65 Arizona St",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "204",
+   "nom": "Oregon St",
+   "ligne": 80.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921737-gto-4",
+  "date": "2026-12-14",
+  "heure": "23:50",
+  "ligue": "ncaab",
+  "event": "401921737",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Oregon St 73-68 Arizona St",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 160.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921737-gto-3",
+  "date": "2026-12-14",
+  "heure": "23:54",
+  "ligue": "ncaab",
+  "event": "401921737",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Oregon St 73-68 Arizona St",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 155.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921737-gto-2",
+  "date": "2026-12-14",
+  "heure": "23:59",
+  "ligue": "ncaab",
+  "event": "401921737",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Oregon St 77-73 Arizona St",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 160.5
+  },
+  "statut": "en attente"
  }
 ]
