@@ -822,5 +822,71 @@
   },
   "statut": "gagné",
   "final": "55 – 52"
+ },
+ {
+  "cle": "ncaaw-401911763-wtt-",
+  "date": "2026-12-16",
+  "heure": "13:36",
+  "ligue": "ncaaw",
+  "event": "401911763",
+  "code": "wtt",
+  "strategie": "Team Total Over 4e quart",
+  "match": "Loyola Chicago 46-54 Northwestern",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "77",
+   "nom": "Northwestern",
+   "ligne": 60.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921101-gto-4",
+  "date": "2026-12-16",
+  "heure": "13:46",
+  "ligue": "ncaab",
+  "event": "401921101",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Rice 64-54 Biblical Stud",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 137.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921101-gto-3",
+  "date": "2026-12-16",
+  "heure": "13:53",
+  "ligue": "ncaab",
+  "event": "401921101",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Rice 67-57 Biblical Stud",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 138.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921101-gto-2",
+  "date": "2026-12-16",
+  "heure": "13:54",
+  "ligue": "ncaab",
+  "event": "401921101",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Rice 69-59 Biblical Stud",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 138.5
+  },
+  "statut": "en attente"
  }
 ]
