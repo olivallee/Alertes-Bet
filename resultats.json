@@ -769,7 +769,8 @@
    "type": "total_under",
    "ligne": 139.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "86 – 51"
  },
  {
   "cle": "ncaab-401917575-gto-3",
@@ -785,7 +786,8 @@
    "type": "total_over",
    "ligne": 103.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "55 – 52"
  },
  {
   "cle": "ncaab-401918080-gto-3",
@@ -801,7 +803,8 @@
    "type": "total_over",
    "ligne": 122.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "57 – 66"
  },
  {
   "cle": "ncaab-401917575-gto-2",
@@ -817,6 +820,7 @@
    "type": "total_over",
    "ligne": 105.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "55 – 52"
  }
 ]
