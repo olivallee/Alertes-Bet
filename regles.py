@@ -115,7 +115,7 @@ def ncaab_gt_over(g):
     crit = [
         (f"Écart {ecart} (4 à 10)", 4 <= ecart <= 10),
         (f"{m['nom']} en bonus (7+ fautes adverses en 2e demie)", _ge(t["fautes_per"], 7)),
-        (f"Les deux à 30+ pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 30 and b["pts_per"] >= 30) if fen == 4 else (f"Points en 2e demie : {a['pts_per']} et {b['pts_per']}", True),
+        (f"Les deux à 30+ pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] >= 30 and b["pts_per"] >= 30),
         (f"Pas de comeback (momentum {t['nom']} {mom_adv:+d})", mom_adv < S["momentum_comeback"]),
     ]
     both = _ge(m["fautes_per"], 7)
@@ -144,8 +144,7 @@ def ncaab_gt_under(g):
         (f"Personne en bonus (moins de 6 fautes chacune : {a['fautes_per']} et {b['fautes_per']})", None if None in (a["fautes_per"], b["fautes_per"]) else (a["fautes_per"] < 6 and b["fautes_per"] < 6)),
         (f"2e demie serrée (écart de {diff_per}, {S['under_serre']} ou moins)", diff_per <= S["under_serre"]),
     ]
-    if fen == 4:
-        crit.append((f"Les deux sous 24 pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] < 24 and b["pts_per"] < 24))
+    crit.append((f"Les deux sous 24 pts en 2e demie ({a['pts_per']} et {b['pts_per']})", a["pts_per"] < 24 and b["pts_per"] < 24))
     ligne = f"Game total under {total + couvre + 0.5} ou plus (la ligne doit couvrir {couvre}+ pts) · vérifier le pace du shot clock"
     bonus = [
         (f"Écart premium de 0 à 3 (cours) : {ecart}", ecart <= 3),
