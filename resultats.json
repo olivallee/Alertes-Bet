@@ -770,5 +770,53 @@
    "ligne": 139.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917575-gto-3",
+  "date": "2026-12-15",
+  "heure": "22:53",
+  "ligue": "ncaab",
+  "event": "401917575",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "New Mexico St 47-42 Pacific",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 103.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401918080-gto-3",
+  "date": "2026-12-15",
+  "heure": "22:54",
+  "ligue": "ncaab",
+  "event": "401918080",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "South Carolina 52-56 Clemson",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 122.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917575-gto-2",
+  "date": "2026-12-15",
+  "heure": "22:56",
+  "ligue": "ncaab",
+  "event": "401917575",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "New Mexico St 50-45 Pacific",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 105.5
+  },
+  "statut": "en attente"
  }
 ]
