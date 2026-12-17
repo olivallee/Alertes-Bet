@@ -888,5 +888,397 @@
    "ligne": 138.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906766-tt-",
+  "date": "2026-12-16",
+  "heure": "20:47",
+  "ligue": "ncaab",
+  "event": "401906766",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "South Florida 76-83 Alabama",
+  "etoiles": 5,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "333",
+   "nom": "Alabama",
+   "ligne": 92.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909702-tt-",
+  "date": "2026-12-16",
+  "heure": "20:47",
+  "ligue": "ncaab",
+  "event": "401909702",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Florida St 71-61 Jacksonville",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "52",
+   "nom": "Florida St",
+   "ligne": 80.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909702-gto-4",
+  "date": "2026-12-16",
+  "heure": "20:50",
+  "ligue": "ncaab",
+  "event": "401909702",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Florida St 71-61 Jacksonville",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 151.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906766-gto-4",
+  "date": "2026-12-16",
+  "heure": "20:50",
+  "ligue": "ncaab",
+  "event": "401906766",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "South Florida 77-85 Alabama",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 181.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921145-gto-2",
+  "date": "2026-12-16",
+  "heure": "20:52",
+  "ligue": "ncaab",
+  "event": "401921145",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Elon 84-76 Longwood",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 170.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911385-gto-2",
+  "date": "2026-12-16",
+  "heure": "20:53",
+  "ligue": "ncaab",
+  "event": "401911385",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "North Florida 82-74 Charleston So",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 166.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906766-gto-3",
+  "date": "2026-12-16",
+  "heure": "20:54",
+  "ligue": "ncaab",
+  "event": "401906766",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "South Florida 82-88 Alabama",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 184.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911054-cbsp-",
+  "date": "2026-12-16",
+  "heure": "20:55",
+  "ligue": "ncaab",
+  "event": "401911054",
+  "code": "cbsp",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Ball State 70-75 Ohio",
+  "etoiles": 3,
+  "reference": {
+   "type": "marge",
+   "equipe": "2050",
+   "nom": "Ball State",
+   "ligne": -6.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911054-cbml-",
+  "date": "2026-12-16",
+  "heure": "20:56",
+  "ligue": "ncaab",
+  "event": "401911054",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Ball State 72-75 Ohio",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2050",
+   "nom": "Ball State"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909702-gto-3",
+  "date": "2026-12-16",
+  "heure": "20:58",
+  "ligue": "ncaab",
+  "event": "401909702",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Florida St 74-64 Jacksonville",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 152.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911055-gto-2",
+  "date": "2026-12-16",
+  "heure": "20:59",
+  "ligue": "ncaab",
+  "event": "401911055",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Bowling Green 75-80 Miami OH",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 165.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909702-gto-2",
+  "date": "2026-12-16",
+  "heure": "21:02",
+  "ligue": "ncaab",
+  "event": "401909702",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Florida St 75-66 Jacksonville",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 151.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906766-gto-2",
+  "date": "2026-12-16",
+  "heure": "21:03",
+  "ligue": "ncaab",
+  "event": "401906766",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "South Florida 85-94 Alabama",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 189.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401919834-cbml-",
+  "date": "2026-12-16",
+  "heure": "21:35",
+  "ligue": "ncaab",
+  "event": "401919834",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Northwestern 57-56 Mercyhurst",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2385",
+   "nom": "Mercyhurst"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920981-gto-3",
+  "date": "2026-12-16",
+  "heure": "21:36",
+  "ligue": "ncaab",
+  "event": "401920981",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Chattanooga 63-53 SC State",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 130.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920981-gto-2",
+  "date": "2026-12-16",
+  "heure": "21:36",
+  "ligue": "ncaab",
+  "event": "401920981",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Chattanooga 63-53 SC State",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 126.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911949-gtu-4",
+  "date": "2026-12-16",
+  "heure": "21:36",
+  "ligue": "ncaab",
+  "event": "401911949",
+  "code": "gtu",
+  "strategie": "Game Total Under · 4 min",
+  "match": "Louisiana 44-42 UL Monroe",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_under",
+   "ligne": 104.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911949-gtu-3",
+  "date": "2026-12-16",
+  "heure": "21:40",
+  "ligue": "ncaab",
+  "event": "401911949",
+  "code": "gtu",
+  "strategie": "Game Total Under · 3 min",
+  "match": "Louisiana 44-44 UL Monroe",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_under",
+   "ligne": 103.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911949-gtu-2",
+  "date": "2026-12-16",
+  "heure": "21:45",
+  "ligue": "ncaab",
+  "event": "401911949",
+  "code": "gtu",
+  "strategie": "Game Total Under · 2 min",
+  "match": "Louisiana 46-46 UL Monroe",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_under",
+   "ligne": 103.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925834-gtu-4",
+  "date": "2026-12-16",
+  "heure": "21:48",
+  "ligue": "ncaab",
+  "event": "401925834",
+  "code": "gtu",
+  "strategie": "Game Total Under · 4 min",
+  "match": "North Texas 58-55 Winthrop",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_under",
+   "ligne": 131.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906873-gto-4",
+  "date": "2026-12-16",
+  "heure": "23:07",
+  "ligue": "ncaab",
+  "event": "401906873",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Texas 73-64 Memphis",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 156.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906873-gto-3",
+  "date": "2026-12-16",
+  "heure": "23:08",
+  "ligue": "ncaab",
+  "event": "401906873",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Texas 73-66 Memphis",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 153.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401906873-gto-2",
+  "date": "2026-12-16",
+  "heure": "23:16",
+  "ligue": "ncaab",
+  "event": "401906873",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Texas 76-69 Memphis",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 155.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911950-otover-ot2",
+  "date": "2026-12-16",
+  "heure": "23:29",
+  "ligue": "ncaab",
+  "event": "401911950",
+  "code": "otover",
+  "strategie": "Over prolongation n° 2",
+  "match": "Troy 58-65 Louisiana Tech",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 130.5
+  },
+  "statut": "en attente"
  }
 ]
