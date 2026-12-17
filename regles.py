@@ -552,12 +552,8 @@ def ncaab_ot_over(g):
     total = m["score"] + t["score"]
     if 6 <= ecart <= 10:
         mise, code, ok = "bet complet (4 à 5U)", "otover", True
-    elif ecart == 5:
-        mise, code, ok = "écart de 5 : mise à décider (pas dans tes notes)", "otover5", None
-    elif 1 <= ecart <= 4:
-        mise, code, ok = "1U maximum (écart de 4 et moins)", "otover1u", None
     else:
-        return None
+        return None   # écart hors de 6 à 10 : pas d'alerte (tous les critères doivent être cochés)
     crit = [
         (f"Écart {ecart} (6 à 10 · {t['nom']} va fouler à chaque possession)" if ok else
          f"Écart {ecart} : sous la zone de 6 à 10, mise réduite", ok),
@@ -605,13 +601,13 @@ def temps_reel(g):
 
 
 def evaluer(g):
-    """Retourne les alertes dont aucun critère n'est faux (les inconnus sont tolérés)."""
+    """Retourne seulement les alertes dont TOUS les critères sont cochés (une donnée inconnue bloque l'alerte)."""
     out = []
     if "sec_espn" not in g:
         g = temps_reel(g)
     for f in REGLES[g["ligue"]]:
         a = f(g)
-        if a and all(ok is not False for _, ok in a["criteres"]):
+        if a and all(ok is True for _, ok in a["criteres"]):
             out.append(a)
     return out
 
