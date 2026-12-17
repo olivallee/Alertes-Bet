@@ -839,7 +839,8 @@
    "nom": "Northwestern",
    "ligne": 60.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "48 – 61"
  },
  {
   "cle": "ncaab-401921101-gto-4",
@@ -855,7 +856,8 @@
    "type": "total_over",
    "ligne": 137.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "74 – 64"
  },
  {
   "cle": "ncaab-401921101-gto-3",
@@ -871,7 +873,8 @@
    "type": "total_over",
    "ligne": 138.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "74 – 64"
  },
  {
   "cle": "ncaab-401921101-gto-2",
@@ -887,7 +890,8 @@
    "type": "total_over",
    "ligne": 138.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "74 – 64"
  },
  {
   "cle": "ncaab-401906766-tt-",
@@ -905,7 +909,8 @@
    "nom": "Alabama",
    "ligne": 92.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "91 – 102"
  },
  {
   "cle": "ncaab-401909702-tt-",
@@ -923,7 +928,8 @@
    "nom": "Florida St",
    "ligne": 80.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 71"
  },
  {
   "cle": "ncaab-401909702-gto-4",
@@ -939,7 +945,8 @@
    "type": "total_over",
    "ligne": 151.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 71"
  },
  {
   "cle": "ncaab-401906766-gto-4",
@@ -955,7 +962,8 @@
    "type": "total_over",
    "ligne": 181.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "91 – 102"
  },
  {
   "cle": "ncaab-401921145-gto-2",
@@ -971,7 +979,8 @@
    "type": "total_over",
    "ligne": 170.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "90 – 85"
  },
  {
   "cle": "ncaab-401911385-gto-2",
@@ -987,7 +996,8 @@
    "type": "total_over",
    "ligne": 166.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "91 – 86"
  },
  {
   "cle": "ncaab-401906766-gto-3",
@@ -1003,7 +1013,8 @@
    "type": "total_over",
    "ligne": 184.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "91 – 102"
  },
  {
   "cle": "ncaab-401911054-cbsp-",
@@ -1021,7 +1032,8 @@
    "nom": "Ball State",
    "ligne": -6.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "78 – 83"
  },
  {
   "cle": "ncaab-401911054-cbml-",
@@ -1038,7 +1050,8 @@
    "equipe": "2050",
    "nom": "Ball State"
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "78 – 83"
  },
  {
   "cle": "ncaab-401909702-gto-3",
@@ -1054,7 +1067,8 @@
    "type": "total_over",
    "ligne": 152.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 71"
  },
  {
   "cle": "ncaab-401911055-gto-2",
@@ -1070,7 +1084,8 @@
    "type": "total_over",
    "ligne": 165.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "83 – 86"
  },
  {
   "cle": "ncaab-401909702-gto-2",
@@ -1086,7 +1101,8 @@
    "type": "total_over",
    "ligne": 151.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 71"
  },
  {
   "cle": "ncaab-401906766-gto-2",
@@ -1102,7 +1118,8 @@
    "type": "total_over",
    "ligne": 189.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "91 – 102"
  },
  {
   "cle": "ncaab-401919834-cbml-",
@@ -1119,7 +1136,8 @@
    "equipe": "2385",
    "nom": "Mercyhurst"
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "75 – 67"
  },
  {
   "cle": "ncaab-401920981-gto-3",
@@ -1135,7 +1153,8 @@
    "type": "total_over",
    "ligne": 130.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "74 – 63"
  },
  {
   "cle": "ncaab-401920981-gto-2",
@@ -1151,7 +1170,8 @@
    "type": "total_over",
    "ligne": 126.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "74 – 63"
  },
  {
   "cle": "ncaab-401911949-gtu-4",
@@ -1167,7 +1187,8 @@
    "type": "total_under",
    "ligne": 104.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "56 – 58"
  },
  {
   "cle": "ncaab-401911949-gtu-3",
@@ -1183,7 +1204,8 @@
    "type": "total_under",
    "ligne": 103.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "56 – 58"
  },
  {
   "cle": "ncaab-401911949-gtu-2",
@@ -1199,7 +1221,8 @@
    "type": "total_under",
    "ligne": 103.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "56 – 58"
  },
  {
   "cle": "ncaab-401925834-gtu-4",
@@ -1215,7 +1238,8 @@
    "type": "total_under",
    "ligne": 131.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "74 – 67"
  },
  {
   "cle": "ncaab-401906873-gto-4",
@@ -1231,7 +1255,8 @@
    "type": "total_over",
    "ligne": 156.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 76"
  },
  {
   "cle": "ncaab-401906873-gto-3",
@@ -1247,7 +1272,8 @@
    "type": "total_over",
    "ligne": 153.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 76"
  },
  {
   "cle": "ncaab-401906873-gto-2",
@@ -1263,7 +1289,8 @@
    "type": "total_over",
    "ligne": 155.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 76"
  },
  {
   "cle": "ncaab-401911950-otover-ot2",
@@ -1279,6 +1306,7 @@
    "type": "total_over",
    "ligne": 130.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "70 – 73"
  }
 ]
