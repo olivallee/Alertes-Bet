@@ -1325,7 +1325,8 @@
    "nom": "SC State",
    "ligne": 58.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "59 – 54"
  },
  {
   "cle": "ncaaw-401918616-wgto-2",
@@ -1341,7 +1342,8 @@
    "type": "total_over",
    "ligne": 114.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "59 – 54"
  },
  {
   "cle": "ncaab-401924782-cbml-",
@@ -1358,7 +1360,8 @@
    "equipe": "2681",
    "nom": "Wagner"
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "71 – 81"
  },
  {
   "cle": "ncaab-401924782-tt-",
@@ -1376,7 +1379,8 @@
    "nom": "Wagner",
    "ligne": 66.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "71 – 81"
  },
  {
   "cle": "nfl-401873124-spq-q1",
@@ -1395,7 +1399,8 @@
    "nom": "SF",
    "ligne": 9.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "21 – 31"
  },
  {
   "cle": "nfl-401873124-tt1hSF-",
@@ -1413,7 +1418,8 @@
    "nom": "SF",
    "ligne": 16.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "21 – 31"
  },
  {
   "cle": "ncaab-401924782-otover-ot1",
@@ -1429,7 +1435,8 @@
    "type": "total_over",
    "ligne": 151.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "71 – 81"
  },
  {
   "cle": "ncaab-401919026-gto-2",
@@ -1445,6 +1452,7 @@
    "type": "total_over",
    "ligne": 159.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "70 – 83"
  }
 ]
