@@ -1308,5 +1308,143 @@
   },
   "statut": "gagné",
   "final": "70 – 73"
+ },
+ {
+  "cle": "ncaaw-401918616-wtt-",
+  "date": "2026-12-17",
+  "heure": "19:43",
+  "ligue": "ncaaw",
+  "event": "401918616",
+  "code": "wtt",
+  "strategie": "Team Total Over 4e quart",
+  "match": "SC State 52-43 Alabama St",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2569",
+   "nom": "SC State",
+   "ligne": 58.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401918616-wgto-2",
+  "date": "2026-12-17",
+  "heure": "19:52",
+  "ligue": "ncaaw",
+  "event": "401918616",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "SC State 56-50 Alabama St",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 114.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924782-cbml-",
+  "date": "2026-12-17",
+  "heure": "20:26",
+  "ligue": "ncaab",
+  "event": "401924782",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Wagner 46-47 Manhattan",
+  "etoiles": 5,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2681",
+   "nom": "Wagner"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924782-tt-",
+  "date": "2026-12-17",
+  "heure": "20:41",
+  "ligue": "ncaab",
+  "event": "401924782",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Wagner 57-53 Manhattan",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2681",
+   "nom": "Wagner",
+   "ligne": 66.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873124-spq-q1",
+  "date": "2026-12-17",
+  "heure": "20:44",
+  "ligue": "nfl",
+  "event": "401873124",
+  "code": "spq",
+  "strategie": "Spread / TT 1er quart",
+  "match": "LAC 7-7 SF",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_over",
+   "quart": 1,
+   "equipe": "25",
+   "nom": "SF",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873124-tt1hSF-",
+  "date": "2026-12-17",
+  "heure": "21:03",
+  "ligue": "nfl",
+  "event": "401873124",
+  "code": "tt1hSF",
+  "strategie": "TT over 1st half",
+  "match": "LAC 7-14 SF",
+  "etoiles": 5,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "25",
+   "nom": "SF",
+   "ligne": 16.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924782-otover-ot1",
+  "date": "2026-12-17",
+  "heure": "21:11",
+  "ligue": "ncaab",
+  "event": "401924782",
+  "code": "otover",
+  "strategie": "Over prolongation",
+  "match": "Wagner 69-75 Manhattan",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 151.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401919026-gto-2",
+  "date": "2026-12-17",
+  "heure": "21:19",
+  "ligue": "ncaab",
+  "event": "401919026",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "UAB 70-79 MTSU",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 159.5
+  },
+  "statut": "en attente"
  }
 ]
