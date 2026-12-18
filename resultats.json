@@ -1454,5 +1454,22 @@
   },
   "statut": "perdu",
   "final": "70 – 83"
+ },
+ {
+  "cle": "ncaab-401925825-cbml-",
+  "date": "2026-12-18",
+  "heure": "13:28",
+  "ligue": "ncaab",
+  "event": "401925825",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "UIC 43-42 Charlotte",
+  "etoiles": 5,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2429",
+   "nom": "Charlotte"
+  },
+  "statut": "en attente"
  }
 ]
