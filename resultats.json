@@ -1470,7 +1470,8 @@
    "equipe": "2429",
    "nom": "Charlotte"
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "63 – 67"
  },
  {
   "cle": "ncaaw-401921527-wgto-2",
@@ -1486,7 +1487,8 @@
    "type": "total_over",
    "ligne": 135.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "73 – 67"
  },
  {
   "cle": "ncaab-401917577-gto-2",
@@ -1502,7 +1504,8 @@
    "type": "total_over",
    "ligne": 165.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "83 – 75"
  },
  {
   "cle": "ncaab-401929626-gto-3",
@@ -1518,7 +1521,8 @@
    "type": "total_over",
    "ligne": 154.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401929626-cbml-",
@@ -1535,7 +1539,8 @@
    "equipe": "167",
    "nom": "New Mexico"
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401929626-gto-2",
@@ -1551,7 +1556,8 @@
    "type": "total_over",
    "ligne": 155.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 79"
  },
  {
   "cle": "ncaab-401917578-tt-",
@@ -1569,7 +1575,8 @@
    "nom": "Pacific",
    "ligne": 85.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 83"
  },
  {
   "cle": "ncaab-401917578-gto-4",
@@ -1585,7 +1592,8 @@
    "type": "total_over",
    "ligne": 166.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 83"
  },
  {
   "cle": "ncaab-401917578-gto-3",
@@ -1601,7 +1609,8 @@
    "type": "total_over",
    "ligne": 162.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 83"
  },
  {
   "cle": "ncaab-401917578-gto-2",
@@ -1617,7 +1626,8 @@
    "type": "total_over",
    "ligne": 163.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 83"
  },
  {
   "cle": "ncaaw-401917760-wgto-3",
@@ -1633,7 +1643,8 @@
    "type": "total_over",
    "ligne": 147.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 76"
  },
  {
   "cle": "ncaaw-401917760-wgto-2",
@@ -1649,6 +1660,7 @@
    "type": "total_over",
    "ligne": 148.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "84 – 76"
  }
 ]
