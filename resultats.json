@@ -1471,5 +1471,184 @@
    "nom": "Charlotte"
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401921527-wgto-2",
+  "date": "2026-12-18",
+  "heure": "22:20",
+  "ligue": "ncaaw",
+  "event": "401921527",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Southern Utah 67-60 Fullerton",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 135.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917577-gto-2",
+  "date": "2026-12-18",
+  "heure": "23:50",
+  "ligue": "ncaab",
+  "event": "401917577",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Saint Mary's 80-75 Iona",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 165.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401929626-gto-3",
+  "date": "2026-12-18",
+  "heure": "23:59",
+  "ligue": "ncaab",
+  "event": "401929626",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "UC Irvine 72-68 New Mexico",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 154.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401929626-cbml-",
+  "date": "2026-12-18",
+  "heure": "00:01",
+  "ligue": "ncaab",
+  "event": "401929626",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "UC Irvine 72-70 New Mexico",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "167",
+   "nom": "New Mexico"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401929626-gto-2",
+  "date": "2026-12-18",
+  "heure": "00:01",
+  "ligue": "ncaab",
+  "event": "401929626",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "UC Irvine 75-70 New Mexico",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 155.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917578-tt-",
+  "date": "2026-12-18",
+  "heure": "00:36",
+  "ligue": "ncaab",
+  "event": "401917578",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Pacific 76-71 Southern",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "279",
+   "nom": "Pacific",
+   "ligne": 85.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917578-gto-4",
+  "date": "2026-12-18",
+  "heure": "00:36",
+  "ligue": "ncaab",
+  "event": "401917578",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Pacific 76-71 Southern",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 166.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917578-gto-3",
+  "date": "2026-12-18",
+  "heure": "00:42",
+  "ligue": "ncaab",
+  "event": "401917578",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Pacific 77-71 Southern",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 162.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917578-gto-2",
+  "date": "2026-12-18",
+  "heure": "00:43",
+  "ligue": "ncaab",
+  "event": "401917578",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Pacific 80-73 Southern",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 163.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401917760-wgto-3",
+  "date": "2026-12-18",
+  "heure": "02:17",
+  "ligue": "ncaaw",
+  "event": "401917760",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Ball State 71-64 San Francisco",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 147.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401917760-wgto-2",
+  "date": "2026-12-18",
+  "heure": "02:18",
+  "ligue": "ncaaw",
+  "event": "401917760",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Ball State 74-66 San Francisco",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 148.5
+  },
+  "statut": "en attente"
  }
 ]
