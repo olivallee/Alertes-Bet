@@ -1662,5 +1662,368 @@
   },
   "statut": "gagné",
   "final": "84 – 76"
+ },
+ {
+  "cle": "ncaab-401911268-gtu-4",
+  "date": "2026-12-19",
+  "heure": "13:31",
+  "ligue": "ncaab",
+  "event": "401911268",
+  "code": "gtu",
+  "strategie": "Game Total Under · 4 min",
+  "match": "St Bonaventure 53-51 Mercyhurst",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_under",
+   "ligne": 122.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401919741-cbsp-",
+  "date": "2026-12-19",
+  "heure": "13:34",
+  "ligue": "ncaab",
+  "event": "401919741",
+  "code": "cbsp",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "South Dakota 47-40 Chicago St",
+  "etoiles": 4,
+  "reference": {
+   "type": "marge",
+   "equipe": "2130",
+   "nom": "Chicago St",
+   "ligne": -6.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920571-cbml-",
+  "date": "2026-12-19",
+  "heure": "13:39",
+  "ligue": "ncaab",
+  "event": "401920571",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Georgetown 48-47 Seton Hall",
+  "etoiles": 5,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2550",
+   "nom": "Seton Hall"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920571-tt-",
+  "date": "2026-12-19",
+  "heure": "13:52",
+  "ligue": "ncaab",
+  "event": "401920571",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Georgetown 53-57 Seton Hall",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2550",
+   "nom": "Seton Hall",
+   "ligne": 66.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909793-gto-3",
+  "date": "2026-12-19",
+  "heure": "14:07",
+  "ligue": "ncaab",
+  "event": "401909793",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Ohio State 67-77 Kansas",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 158.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909793-gto-2",
+  "date": "2026-12-19",
+  "heure": "14:09",
+  "ligue": "ncaab",
+  "event": "401909793",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Ohio State 72-82 Kansas",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 164.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401927344-cbsp-",
+  "date": "2026-12-19",
+  "heure": "14:18",
+  "ligue": "ncaab",
+  "event": "401927344",
+  "code": "cbsp",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Delaware St 56-48 Frnklin Pierce",
+  "etoiles": 4,
+  "reference": {
+   "type": "marge",
+   "equipe": "144",
+   "nom": "Frnklin Pierce",
+   "ligne": -6.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920068-gto-4",
+  "date": "2026-12-19",
+  "heure": "14:47",
+  "ligue": "ncaab",
+  "event": "401920068",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Northeastern 66-72 Rhode Island",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 157.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920068-gto-3",
+  "date": "2026-12-19",
+  "heure": "14:51",
+  "ligue": "ncaab",
+  "event": "401920068",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Northeastern 64-74 Rhode Island",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 152.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920068-gto-2",
+  "date": "2026-12-19",
+  "heure": "14:57",
+  "ligue": "ncaab",
+  "event": "401920068",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Northeastern 67-76 Rhode Island",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 153.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401918954-gtu-4",
+  "date": "2026-12-19",
+  "heure": "15:31",
+  "ligue": "ncaab",
+  "event": "401918954",
+  "code": "gtu",
+  "strategie": "Game Total Under · 4 min",
+  "match": "Louisville 54-51 E Michigan",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_under",
+   "ligne": 123.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911828-tt-",
+  "date": "2026-12-19",
+  "heure": "15:42",
+  "ligue": "ncaab",
+  "event": "401911828",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Chattanooga 62-70 Mercer",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2382",
+   "nom": "Mercer",
+   "ligne": 79.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911828-gto-4",
+  "date": "2026-12-19",
+  "heure": "15:43",
+  "ligue": "ncaab",
+  "event": "401911828",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Chattanooga 65-70 Mercer",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 154.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921247-tt-",
+  "date": "2026-12-19",
+  "heure": "15:44",
+  "ligue": "ncaab",
+  "event": "401921247",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Navy 49-57 Presbyterian",
+  "etoiles": 3,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2506",
+   "nom": "Presbyterian",
+   "ligne": 66.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911828-gto-3",
+  "date": "2026-12-19",
+  "heure": "15:44",
+  "ligue": "ncaab",
+  "event": "401911828",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Chattanooga 65-70 Mercer",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 149.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911828-gto-2",
+  "date": "2026-12-19",
+  "heure": "15:49",
+  "ligue": "ncaab",
+  "event": "401911828",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Chattanooga 67-72 Mercer",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 149.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401921247-gto-2",
+  "date": "2026-12-19",
+  "heure": "15:57",
+  "ligue": "ncaab",
+  "event": "401921247",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Navy 55-64 Presbyterian",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 129.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917973-otover-ot1",
+  "date": "2026-12-19",
+  "heure": "15:59",
+  "ligue": "ncaab",
+  "event": "401917973",
+  "code": "otover",
+  "strategie": "Over prolongation",
+  "match": "Stetson 83-77 Abilene Chrstn",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 167.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401926038-wgto-3",
+  "date": "2026-12-19",
+  "heure": "16:04",
+  "ligue": "ncaaw",
+  "event": "401926038",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "FAU 64-60 North Florida",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 136.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401926038-wgto-2",
+  "date": "2026-12-19",
+  "heure": "16:04",
+  "ligue": "ncaaw",
+  "event": "401926038",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "FAU 64-60 North Florida",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 132.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401912080-wgto-2",
+  "date": "2026-12-19",
+  "heure": "16:04",
+  "ligue": "ncaaw",
+  "event": "401912080",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Old Dominion 68-60 Southern Miss",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 136.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401918999-gto-2",
+  "date": "2026-12-19",
+  "heure": "16:06",
+  "ligue": "ncaab",
+  "event": "401918999",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "South Florida 77-81 Kennesaw St",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 168.5
+  },
+  "statut": "en attente"
  }
 ]
