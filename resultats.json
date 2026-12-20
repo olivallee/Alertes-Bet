@@ -2025,5 +2025,263 @@
    "ligne": 168.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917945-cbml-",
+  "date": "2026-12-19",
+  "heure": "21:46",
+  "ligue": "ncaab",
+  "event": "401917945",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Oral Roberts 77-76 C Arkansas",
+  "etoiles": 5,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2110",
+   "nom": "C Arkansas"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917580-tt-",
+  "date": "2026-12-19",
+  "heure": "21:48",
+  "ligue": "ncaab",
+  "event": "401917580",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Portland 52-56 Wyoming",
+  "etoiles": 5,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "2751",
+   "nom": "Wyoming",
+   "ligne": 65.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920572-gto-3",
+  "date": "2026-12-19",
+  "heure": "21:58",
+  "ligue": "ncaab",
+  "event": "401920572",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Creighton 78-70 Villanova",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 162.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917945-gto-3",
+  "date": "2026-12-19",
+  "heure": "21:59",
+  "ligue": "ncaab",
+  "event": "401917945",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Oral Roberts 85-90 C Arkansas",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 189.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401917945-gto-2",
+  "date": "2026-12-19",
+  "heure": "22:00",
+  "ligue": "ncaab",
+  "event": "401917945",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Oral Roberts 85-93 C Arkansas",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 188.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920572-gto-2",
+  "date": "2026-12-19",
+  "heure": "22:03",
+  "ligue": "ncaab",
+  "event": "401920572",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Creighton 78-70 Villanova",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 158.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873126-spq-q3",
+  "date": "2026-12-19",
+  "heure": "22:23",
+  "ligue": "nfl",
+  "event": "401873126",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "BUF 9-14 CHI",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "2",
+   "nom": "BUF",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873126-terb-",
+  "date": "2026-12-19",
+  "heure": "22:28",
+  "ligue": "nfl",
+  "event": "401873126",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "BUF 17-14 CHI",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401915936-wgto-3",
+  "date": "2026-12-19",
+  "heure": "22:31",
+  "ligue": "ncaaw",
+  "event": "401915936",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "UCLA 65-74 South Carolina",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 151.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925870-gto-4",
+  "date": "2026-12-19",
+  "heure": "22:45",
+  "ligue": "ncaab",
+  "event": "401925870",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Tulsa 60-69 Utah State",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 148.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925870-gto-3",
+  "date": "2026-12-19",
+  "heure": "22:51",
+  "ligue": "ncaab",
+  "event": "401925870",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Tulsa 64-71 Utah State",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 149.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925870-gto-2",
+  "date": "2026-12-19",
+  "heure": "22:55",
+  "ligue": "ncaab",
+  "event": "401925870",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Tulsa 64-71 Utah State",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 145.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873126-rb-",
+  "date": "2026-12-19",
+  "heure": "23:06",
+  "ligue": "nfl",
+  "event": "401873126",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "BUF 24-21 CHI",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909756-tt-",
+  "date": "2026-12-19",
+  "heure": "23:56",
+  "ligue": "ncaab",
+  "event": "401909756",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Washington 56-66 Baylor",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "239",
+   "nom": "Baylor",
+   "ligne": 75.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909756-gto-3",
+  "date": "2026-12-19",
+  "heure": "00:07",
+  "ligue": "ncaab",
+  "event": "401909756",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Washington 62-72 Baylor",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 148.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401909756-gto-2",
+  "date": "2026-12-19",
+  "heure": "00:07",
+  "ligue": "ncaab",
+  "event": "401909756",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Washington 62-72 Baylor",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 144.5
+  },
+  "statut": "en attente"
  }
 ]
