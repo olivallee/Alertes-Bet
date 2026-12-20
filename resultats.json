@@ -2319,5 +2319,713 @@
   },
   "statut": "gagné",
   "final": "70 – 79"
+ },
+ {
+  "cle": "nfl-401873132-underq-q1",
+  "date": "2026-12-20",
+  "heure": "13:26",
+  "ligue": "nfl",
+  "event": "401873132",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "HOU 0-3 JAX",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 3
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-spq-q1",
+  "date": "2026-12-20",
+  "heure": "13:33",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "spq",
+  "strategie": "Spread / TT 1er quart",
+  "match": "TEN 14-0 IND",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 1,
+   "equipe": "10",
+   "nom": "TEN",
+   "ligne": 16.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873128-underq-q1",
+  "date": "2026-12-20",
+  "heure": "13:35",
+  "ligue": "nfl",
+  "event": "401873128",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "PIT 0-0 BAL",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 0
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-underq-q1",
+  "date": "2026-12-20",
+  "heure": "13:41",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "TEN 14-0 IND",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 14
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873129-tt1hCAR-",
+  "date": "2026-12-20",
+  "heure": "14:01",
+  "ligue": "nfl",
+  "event": "401873129",
+  "code": "tt1hCAR",
+  "strategie": "TT over 1st half",
+  "match": "CAR 17-10 CIN",
+  "etoiles": 5,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "29",
+   "nom": "CAR",
+   "ligne": 19.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873129-tt1hCIN-",
+  "date": "2026-12-20",
+  "heure": "14:02",
+  "ligue": "nfl",
+  "event": "401873129",
+  "code": "tt1hCIN",
+  "strategie": "TT over 1st half",
+  "match": "CAR 17-10 CIN",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "4",
+   "nom": "CIN",
+   "ligne": 12.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873134-fg1h-",
+  "date": "2026-12-20",
+  "heure": "14:05",
+  "ligue": "nfl",
+  "event": "401873134",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "TB 7-3 NO",
+  "etoiles": 3,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873130-fg1h-",
+  "date": "2026-12-20",
+  "heure": "14:08",
+  "ligue": "nfl",
+  "event": "401873130",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "NYG 0-10 CLE",
+  "etoiles": 3,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-tt1hTEN-",
+  "date": "2026-12-20",
+  "heure": "14:10",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "tt1hTEN",
+  "strategie": "TT over 1st half",
+  "match": "TEN 17-0 IND",
+  "etoiles": 5,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "10",
+   "nom": "TEN",
+   "ligne": 19.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873128-fg1h-",
+  "date": "2026-12-20",
+  "heure": "14:10",
+  "ligue": "nfl",
+  "event": "401873128",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "PIT 3-0 BAL",
+  "etoiles": 4,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873132-fg1h-",
+  "date": "2026-12-20",
+  "heure": "14:23",
+  "ligue": "nfl",
+  "event": "401873132",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "HOU 0-6 JAX",
+  "etoiles": 4,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920910-cbml-",
+  "date": "2026-12-20",
+  "heure": "14:46",
+  "ligue": "ncaab",
+  "event": "401920910",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Bryant 65-65 Delaware",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "48",
+   "nom": "Delaware"
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401927928-wgto-3",
+  "date": "2026-12-20",
+  "heure": "14:51",
+  "ligue": "ncaaw",
+  "event": "401927928",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Elon 60-68 UNC Greensboro",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 140.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401927928-wgto-2",
+  "date": "2026-12-20",
+  "heure": "14:52",
+  "ligue": "ncaaw",
+  "event": "401927928",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Elon 60-68 UNC Greensboro",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 136.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873127-spq-q3",
+  "date": "2026-12-20",
+  "heure": "14:55",
+  "ligue": "nfl",
+  "event": "401873127",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "WSH 7-7 ATL",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "1",
+   "nom": "ATL",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873133-spq-q3",
+  "date": "2026-12-20",
+  "heure": "14:59",
+  "ligue": "nfl",
+  "event": "401873133",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "GB 14-7 MIA",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "15",
+   "nom": "MIA",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873130-underq-q3",
+  "date": "2026-12-20",
+  "heure": "15:02",
+  "ligue": "nfl",
+  "event": "401873130",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "NYG 7-10 CLE",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873133-underq-q3",
+  "date": "2026-12-20",
+  "heure": "15:04",
+  "ligue": "nfl",
+  "event": "401873133",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "GB 14-7 MIA",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 0
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873128-spq-q3",
+  "date": "2026-12-20",
+  "heure": "15:04",
+  "ligue": "nfl",
+  "event": "401873128",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "PIT 10-7 BAL",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "23",
+   "nom": "PIT",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873133-terb-",
+  "date": "2026-12-20",
+  "heure": "15:08",
+  "ligue": "nfl",
+  "event": "401873133",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "GB 14-7 MIA",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873128-underq-q3",
+  "date": "2026-12-20",
+  "heure": "15:09",
+  "ligue": "nfl",
+  "event": "401873128",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "PIT 10-7 BAL",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 0
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873134-terb-",
+  "date": "2026-12-20",
+  "heure": "15:11",
+  "ligue": "nfl",
+  "event": "401873134",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "TB 17-12 NO",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-underq-q3",
+  "date": "2026-12-20",
+  "heure": "15:14",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "TEN 20-7 IND",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 0
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873128-terb-",
+  "date": "2026-12-20",
+  "heure": "15:15",
+  "ligue": "nfl",
+  "event": "401873128",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "PIT 10-7 BAL",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873132-spq-q3",
+  "date": "2026-12-20",
+  "heure": "15:15",
+  "ligue": "nfl",
+  "event": "401873132",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "HOU 3-13 JAX",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "30",
+   "nom": "JAX",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873130-terb-",
+  "date": "2026-12-20",
+  "heure": "15:19",
+  "ligue": "nfl",
+  "event": "401873130",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "NYG 13-10 CLE",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873129-underq-q3",
+  "date": "2026-12-20",
+  "heure": "15:20",
+  "ligue": "nfl",
+  "event": "401873129",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "CAR 38-13 CIN",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920910-otover-ot2",
+  "date": "2026-12-20",
+  "heure": "15:20",
+  "ligue": "ncaab",
+  "event": "401920910",
+  "code": "otover",
+  "strategie": "Over prolongation n° 2",
+  "match": "Bryant 84-77 Delaware",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 168.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-terb-",
+  "date": "2026-12-20",
+  "heure": "15:22",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "TEN 20-14 IND",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401915896-wgto-3",
+  "date": "2026-12-20",
+  "heure": "15:23",
+  "ligue": "ncaaw",
+  "event": "401915896",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Ole Miss 60-54 Temple",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 126.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401915896-wgto-2",
+  "date": "2026-12-20",
+  "heure": "15:25",
+  "ligue": "ncaaw",
+  "event": "401915896",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Ole Miss 60-54 Temple",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 122.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873127-terb-",
+  "date": "2026-12-20",
+  "heure": "15:28",
+  "ligue": "nfl",
+  "event": "401873127",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "WSH 21-14 ATL",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873130-rb-",
+  "date": "2026-12-20",
+  "heure": "15:32",
+  "ligue": "nfl",
+  "event": "401873130",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "NYG 14-10 CLE",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873132-terb-",
+  "date": "2026-12-20",
+  "heure": "15:33",
+  "ligue": "nfl",
+  "event": "401873132",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "HOU 10-16 JAX",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873133-rb-",
+  "date": "2026-12-20",
+  "heure": "15:34",
+  "ligue": "nfl",
+  "event": "401873133",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "GB 21-7 MIA",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873133-qb-",
+  "date": "2026-12-20",
+  "heure": "15:38",
+  "ligue": "nfl",
+  "event": "401873133",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "GB 28-7 MIA",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873131-rb-",
+  "date": "2026-12-20",
+  "heure": "15:48",
+  "ligue": "nfl",
+  "event": "401873131",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "TEN 20-14 IND",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401911764-wgto-2",
+  "date": "2026-12-20",
+  "heure": "15:50",
+  "ligue": "ncaaw",
+  "event": "401911764",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "S Indiana 77-68 Loyola Chicago",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 153.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924848-gto-4",
+  "date": "2026-12-20",
+  "heure": "15:51",
+  "ligue": "ncaab",
+  "event": "401924848",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Duquesne 63-70 Niagara",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 152.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924848-gto-3",
+  "date": "2026-12-20",
+  "heure": "15:52",
+  "ligue": "ncaab",
+  "event": "401924848",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Duquesne 63-70 Niagara",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 147.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873129-rb-",
+  "date": "2026-12-20",
+  "heure": "15:52",
+  "ligue": "nfl",
+  "event": "401873129",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "CAR 45-20 CIN",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873132-rb-",
+  "date": "2026-12-20",
+  "heure": "15:56",
+  "ligue": "nfl",
+  "event": "401873132",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "HOU 10-16 JAX",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401924848-gto-2",
+  "date": "2026-12-20",
+  "heure": "15:56",
+  "ligue": "ncaab",
+  "event": "401924848",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Duquesne 65-73 Niagara",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 148.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873134-rb-",
+  "date": "2026-12-20",
+  "heure": "15:58",
+  "ligue": "nfl",
+  "event": "401873134",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "TB 20-25 NO",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873134-underfin-",
+  "date": "2026-12-20",
+  "heure": "15:58",
+  "ligue": "nfl",
+  "event": "401873134",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "TB 20-25 NO",
+  "etoiles": 4,
+  "reference": {
+   "type": "sans_points",
+   "total": 45
+  },
+  "statut": "en attente"
  }
 ]
