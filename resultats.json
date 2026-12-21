@@ -3174,5 +3174,39 @@
   "etoiles": 5,
   "reference": null,
   "statut": "non suivi"
+ },
+ {
+  "cle": "ncaab-401920814-tt-",
+  "date": "2026-12-21",
+  "heure": "15:49",
+  "ligue": "ncaab",
+  "event": "401920814",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "Texas A&M 72-67 North Florida",
+  "etoiles": 5,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "245",
+   "nom": "Texas A&M",
+   "ligne": 81.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401920814-gto-4",
+  "date": "2026-12-21",
+  "heure": "15:51",
+  "ligue": "ncaab",
+  "event": "401920814",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Texas A&M 73-67 North Florida",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 159.5
+  },
+  "statut": "en attente"
  }
 ]
