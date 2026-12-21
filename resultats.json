@@ -3027,5 +3027,116 @@
    "total": 45
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401913533-gto-4",
+  "date": "2026-12-20",
+  "heure": "21:49",
+  "ligue": "ncaab",
+  "event": "401913533",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "Missouri 81-91 Illinois",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 191.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401913533-gto-3",
+  "date": "2026-12-20",
+  "heure": "21:51",
+  "ligue": "ncaab",
+  "event": "401913533",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Missouri 83-92 Illinois",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 189.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401913533-gto-2",
+  "date": "2026-12-20",
+  "heure": "21:53",
+  "ligue": "ncaab",
+  "event": "401913533",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Missouri 85-94 Illinois",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 189.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401911236-cbsp-",
+  "date": "2026-12-20",
+  "heure": "22:06",
+  "ligue": "ncaab",
+  "event": "401911236",
+  "code": "cbsp",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "Loyola Chicago 58-64 Nevada",
+  "etoiles": 4,
+  "reference": {
+   "type": "marge",
+   "equipe": "2350",
+   "nom": "Loyola Chicago",
+   "ligne": -6.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873138-spq-q3",
+  "date": "2026-12-20",
+  "heure": "22:24",
+  "ligue": "nfl",
+  "event": "401873138",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "MIN 10-17 DET",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "16",
+   "nom": "MIN",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873138-terb-",
+  "date": "2026-12-20",
+  "heure": "22:39",
+  "ligue": "nfl",
+  "event": "401873138",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "MIN 17-24 DET",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873138-qb-",
+  "date": "2026-12-20",
+  "heure": "22:57",
+  "ligue": "nfl",
+  "event": "401873138",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "MIN 17-27 DET",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
  }
 ]
