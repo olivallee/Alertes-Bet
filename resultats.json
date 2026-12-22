@@ -3191,7 +3191,8 @@
    "nom": "Texas A&M",
    "ligne": 81.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "95 – 73"
  },
  {
   "cle": "ncaab-401920814-gto-4",
@@ -3207,7 +3208,8 @@
    "type": "total_over",
    "ligne": 159.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "95 – 73"
  },
  {
   "cle": "nfl-401873139-tt1hKC-",
@@ -3225,7 +3227,8 @@
    "nom": "KC",
    "ligne": 16.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 23"
  },
  {
   "cle": "nfl-401873139-fg1h-",
@@ -3241,7 +3244,8 @@
    "type": "fg_1h_over",
    "ligne": 1.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "20 – 23"
  },
  {
   "cle": "nfl-401873139-tt1hNE-",
@@ -3259,7 +3263,8 @@
    "nom": "NE",
    "ligne": 12.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "20 – 23"
  },
  {
   "cle": "ncaab-401925018-gto-3",
@@ -3275,7 +3280,8 @@
    "type": "total_over",
    "ligne": 140.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "70 – 72"
  },
  {
   "cle": "ncaab-401925018-gto-2",
@@ -3291,7 +3297,8 @@
    "type": "total_over",
    "ligne": 136.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "70 – 72"
  },
  {
   "cle": "ncaab-401925093-gto-2",
@@ -3307,7 +3314,8 @@
    "type": "total_over",
    "ligne": 154.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "81 – 78"
  },
  {
   "cle": "nfl-401873139-terb-",
@@ -3320,7 +3328,7 @@
   "match": "KC 17-13 NE",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873139-underfin-",
@@ -3336,7 +3344,8 @@
    "type": "sans_points",
    "total": 36
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 23"
  },
  {
   "cle": "ncaab-401932059-cbml-",
@@ -3353,6 +3362,7 @@
    "equipe": "2309",
    "nom": "Kent State"
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "61 – 65"
  }
 ]
