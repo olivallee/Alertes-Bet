@@ -3364,5 +3364,101 @@
   },
   "statut": "gagné",
   "final": "61 – 65"
+ },
+ {
+  "cle": "ncaaw-401913704-wgto-2",
+  "date": "2026-12-22",
+  "heure": "12:42",
+  "ligue": "ncaaw",
+  "event": "401913704",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Richmond 67-60 Campbell",
+  "etoiles": 4,
+  "reference": {
+   "type": "total_over",
+   "ligne": 135.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401913821-wgto-3",
+  "date": "2026-12-22",
+  "heure": "12:45",
+  "ligue": "ncaaw",
+  "event": "401913821",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Northeastern 63-53 UMass Lowell",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 128.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401913821-wgto-2",
+  "date": "2026-12-22",
+  "heure": "12:45",
+  "ligue": "ncaaw",
+  "event": "401913821",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Northeastern 63-54 UMass Lowell",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 125.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401918460-gto-2",
+  "date": "2026-12-22",
+  "heure": "14:02",
+  "ligue": "ncaab",
+  "event": "401918460",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "William & Mary 80-72 Coastal",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 162.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401906114-wgto-3",
+  "date": "2026-12-22",
+  "heure": "14:43",
+  "ligue": "ncaaw",
+  "event": "401906114",
+  "code": "wgto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "Wake Forest 66-57 Furman",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 135.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaaw-401921024-wgto-2",
+  "date": "2026-12-22",
+  "heure": "15:00",
+  "ligue": "ncaaw",
+  "event": "401921024",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Ohio 69-65 Davidson",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 142.5
+  },
+  "statut": "en attente"
  }
 ]
