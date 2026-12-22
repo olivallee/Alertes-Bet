@@ -3208,5 +3208,151 @@
    "ligne": 159.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873139-tt1hKC-",
+  "date": "2026-12-21",
+  "heure": "21:11",
+  "ligue": "nfl",
+  "event": "401873139",
+  "code": "tt1hKC",
+  "strategie": "TT over 1st half",
+  "match": "KC 14-10 NE",
+  "etoiles": 3,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "12",
+   "nom": "KC",
+   "ligne": 16.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873139-fg1h-",
+  "date": "2026-12-21",
+  "heure": "21:19",
+  "ligue": "nfl",
+  "event": "401873139",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "KC 14-10 NE",
+  "etoiles": 3,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873139-tt1hNE-",
+  "date": "2026-12-21",
+  "heure": "21:20",
+  "ligue": "nfl",
+  "event": "401873139",
+  "code": "tt1hNE",
+  "strategie": "TT over 1st half",
+  "match": "KC 14-10 NE",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "17",
+   "nom": "NE",
+   "ligne": 12.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925018-gto-3",
+  "date": "2026-12-21",
+  "heure": "21:41",
+  "ligue": "ncaab",
+  "event": "401925018",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "UT Rio Grande 61-65 Lamar",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 140.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925018-gto-2",
+  "date": "2026-12-21",
+  "heure": "21:42",
+  "ligue": "ncaab",
+  "event": "401925018",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "UT Rio Grande 61-65 Lamar",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 136.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401925093-gto-2",
+  "date": "2026-12-21",
+  "heure": "22:09",
+  "ligue": "ncaab",
+  "event": "401925093",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Texas A&M-CC 74-70 SF Austin",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 154.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873139-terb-",
+  "date": "2026-12-21",
+  "heure": "22:23",
+  "ligue": "nfl",
+  "event": "401873139",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "KC 17-13 NE",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873139-underfin-",
+  "date": "2026-12-21",
+  "heure": "23:00",
+  "ligue": "nfl",
+  "event": "401873139",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "KC 20-16 NE",
+  "etoiles": 4,
+  "reference": {
+   "type": "sans_points",
+   "total": 36
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401932059-cbml-",
+  "date": "2026-12-21",
+  "heure": "23:50",
+  "ligue": "ncaab",
+  "event": "401932059",
+  "code": "cbml",
+  "strategie": "Moneyline / Spread comeback",
+  "match": "UTEP 53-53 Kent State",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "2309",
+   "nom": "Kent State"
+  },
+  "statut": "en attente"
  }
 ]
