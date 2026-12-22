@@ -24,6 +24,7 @@ S = {
     "momentum_comeback": 8,  # cours (domination 8+)
     "under_serre": 5,        # choix : « écart serré en 2e demie » = 5 points ou moins
     "ncaaw_momentum_max": 6, # cours : « 7 points = no good »
+    "ncaab_fautes_min": 10,  # NCAAB : alerte seulement si les DEUX équipes ont 10+ fautes (double bonus). 0 = désactivé
     "avance": 30,            # retard d'ESPN à compenser quand le chrono tourne, en secondes
 }
 
@@ -607,6 +608,11 @@ def evaluer(g):
         g = temps_reel(g)
     for f in REGLES[g["ligue"]]:
         a = f(g)
+        if a and g["ligue"] == "ncaab" and not a.get("info") and S["ncaab_fautes_min"]:
+            fa = [t.get("fautes_per") for t in g["equipes"]]
+            ok = None not in fa and min(fa) >= S["ncaab_fautes_min"]
+            a["criteres"].insert(0, (f"Double bonus des deux côtés : {fa[0] if fa[0] is not None else '?'} et "
+                                     f"{fa[1] if fa[1] is not None else '?'} fautes ({S['ncaab_fautes_min']}+ chacune)", ok))
         if a and all(ok is True for _, ok in a["criteres"]):
             out.append(a)
     return out
@@ -636,8 +642,10 @@ def message(g, a):
     em, es = divmod(int(g["sec_espn"]), 60)
     per = ("2e demie" if g["periode"] == 2 else ("prolongation" if g["periode"] == 3 else f"prolongation n° {g['periode'] - 2}")) if g["ligue"] == "ncaab" else f"{_e(g['periode'])} quart"
     icone = "⏱️" if a.get("info") else ("🟡" if a.get("pre") else ("🏈" if g["ligue"] == "nfl" else "🏀"))
+    def nom(t):
+        return (f"#{t['rang']} " if t.get("rang") else "") + t["nom"] + (f" ({t['fiche']})" if t.get("fiche") else "")
     lignes = [f"{icone} {a['titre']} ({g['ligue'].upper()})",
-              f"{a_['nom']} {a_['score']} – {b_['score']} {b_['nom']} · ≈{mm}:{ss:02d} en vrai · {per}"
+              f"{nom(a_)} {a_['score']} – {b_['score']} {nom(b_)} · ≈{mm}:{ss:02d} en vrai · {per}"
               + (f" ({g.get('source', 'source')} {em}:{es:02d}" + (", chrono arrêté" if g.get("horloge_arretee") else "") + ")" if S["avance"] else "")]
     if not a.get("pre") and not a.get("info"):
         n = confiance(a)

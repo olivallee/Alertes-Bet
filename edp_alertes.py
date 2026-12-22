@@ -202,6 +202,16 @@ def _stat(stats, *noms):
     return None
 
 
+def fiche_de(c):
+    """Fiche (victoires-défaites) et rang AP de l'équipe, tels qu'ESPN les donne dans le scoreboard."""
+    recs = c.get("records") or []
+    fiche = next((r.get("summary") for r in recs if r.get("type") in ("total", "overall") or r.get("name") in ("overall", "All Splits")), None)
+    if not fiche and recs:
+        fiche = recs[0].get("summary")
+    rang = (c.get("curatedRank") or {}).get("current")
+    return {"fiche": fiche, "rang": rang if isinstance(rang, int) and 1 <= rang <= 25 else None}
+
+
 def etat_complet(ligue, m):
     """Combine le scoreboard et le summary (box score + play-by-play)."""
     comp = m["comp"]
@@ -212,7 +222,11 @@ def etat_complet(ligue, m):
     fautes = {}
     jeux = resume.get("plays") or []
     for p in jeux:
-        if (p.get("period") or {}).get("number") != m["periode"]:
+        num = (p.get("period") or {}).get("number")
+        if ligue == "ncaab" and m["periode"] >= 3:
+            if not num or num < 2:      # prolongation : les fautes de la 2e demie comptent encore
+                continue
+        elif num != m["periode"]:
             continue
         typ = ((p.get("type") or {}).get("text") or "").lower()
         if "foul" in typ and "technical" not in typ:
@@ -235,7 +249,7 @@ def etat_complet(ligue, m):
         pct = (100 * made / att) if att else None
         equipes.append({"id": tid, "nom": nom, "score": int(c.get("score") or 0), "pts_per": pts_per,
                         "fautes_per": fautes.get(tid, 0) if jeux else None,
-                        "lf_pct": pct, "lf_tentes": att or 0})
+                        "lf_pct": pct, "lf_tentes": att or 0, **fiche_de(c)})
         if poss_id and poss_id == tid:
             poss = nom
     return {"ligue": ligue, "id": m["id"], "periode": m["periode"], "sec": m["sec"],
@@ -263,7 +277,7 @@ def etat_nfl(m):
         pts = lambda i: int(float(ls[i]["value"])) if len(ls) > i else 0
         t = {"id": c["team"]["id"], "nom": c["team"].get("abbreviation") or c["team"].get("shortDisplayName"),
              "score": int(c.get("score") or 0), "pts_q": pts(m["periode"] - 1), "pts_q1": pts(0),
-             "fg": None, "fg_1h": None, "domicile": c.get("homeAway") == "home"}
+             "fg": None, "fg_1h": None, "domicile": c.get("homeAway") == "home", **fiche_de(c)}
         t["timeouts"] = sit.get("homeTimeouts" if t["domicile"] else "awayTimeouts")
         par_id[t["id"]] = t
         equipes.append(t)
