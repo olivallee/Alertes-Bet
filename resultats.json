@@ -3379,7 +3379,8 @@
    "type": "total_over",
    "ligne": 135.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "72 – 64"
  },
  {
   "cle": "ncaaw-401913821-wgto-3",
@@ -3395,7 +3396,8 @@
    "type": "total_over",
    "ligne": 128.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "71 – 62"
  },
  {
   "cle": "ncaaw-401913821-wgto-2",
@@ -3411,7 +3413,8 @@
    "type": "total_over",
    "ligne": 125.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "71 – 62"
  },
  {
   "cle": "ncaab-401918460-gto-2",
@@ -3427,7 +3430,8 @@
    "type": "total_over",
    "ligne": 162.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "88 – 80"
  },
  {
   "cle": "ncaaw-401906114-wgto-3",
@@ -3443,7 +3447,8 @@
    "type": "total_over",
    "ligne": 135.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "75 – 57"
  },
  {
   "cle": "ncaaw-401921024-wgto-2",
@@ -3459,7 +3464,8 @@
    "type": "total_over",
    "ligne": 142.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "76 – 73"
  },
  {
   "cle": "ncaab-401926775-tt-",
@@ -3477,6 +3483,7 @@
    "nom": "USC",
    "ligne": 76.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "82 – 62"
  }
 ]
