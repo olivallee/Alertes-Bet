@@ -3460,5 +3460,23 @@
    "ligne": 142.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401926775-tt-",
+  "date": "2026-12-22",
+  "heure": "00:07",
+  "ligue": "ncaab",
+  "event": "401926775",
+  "code": "tt",
+  "strategie": "Team Total Over",
+  "match": "USC 67-57 W Michigan",
+  "etoiles": 4,
+  "reference": {
+   "type": "equipe_over",
+   "equipe": "30",
+   "nom": "USC",
+   "ligne": 76.5
+  },
+  "statut": "en attente"
  }
 ]
