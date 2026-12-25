@@ -3504,5 +3504,82 @@
   },
   "statut": "gagné",
   "final": "13 – 17"
+ },
+ {
+  "cle": "nfl-401873141-tt1hCHI-",
+  "date": "2026-12-25",
+  "heure": "14:02",
+  "ligue": "nfl",
+  "event": "401873141",
+  "code": "tt1hCHI",
+  "strategie": "TT over 1st half",
+  "match": "CHI 7-0 GB",
+  "etoiles": 3,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "3",
+   "nom": "CHI",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873141-underq-q3",
+  "date": "2026-12-25",
+  "heure": "15:06",
+  "ligue": "nfl",
+  "event": "401873141",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "CHI 14-10 GB",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873141-terb-",
+  "date": "2026-12-25",
+  "heure": "15:11",
+  "ligue": "nfl",
+  "event": "401873141",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "CHI 14-10 GB",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873141-qb-",
+  "date": "2026-12-25",
+  "heure": "15:37",
+  "ligue": "nfl",
+  "event": "401873141",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "CHI 21-10 GB",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873141-underfin-",
+  "date": "2026-12-25",
+  "heure": "15:49",
+  "ligue": "nfl",
+  "event": "401873141",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "CHI 21-13 GB",
+  "etoiles": 4,
+  "reference": {
+   "type": "sans_points",
+   "total": 34
+  },
+  "statut": "en attente"
  }
 ]
