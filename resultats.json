@@ -3485,5 +3485,23 @@
   },
   "statut": "gagné",
   "final": "82 – 62"
+ },
+ {
+  "cle": "nfl-401873140-tt1hHOU-",
+  "date": "2026-12-24",
+  "heure": "21:03",
+  "ligue": "nfl",
+  "event": "401873140",
+  "code": "tt1hHOU",
+  "strategie": "TT over 1st half",
+  "match": "PHI 0-7 HOU",
+  "etoiles": 3,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "34",
+   "nom": "HOU",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
  }
 ]
