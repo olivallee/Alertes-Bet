@@ -3581,5 +3581,50 @@
    "total": 34
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873143-spq-q3",
+  "date": "2026-12-25",
+  "heure": "22:15",
+  "ligue": "nfl",
+  "event": "401873143",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "SEA 10-10 LAR",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "26",
+   "nom": "SEA",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873143-terb-",
+  "date": "2026-12-25",
+  "heure": "22:34",
+  "ligue": "nfl",
+  "event": "401873143",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "SEA 17-10 LAR",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873143-rb-",
+  "date": "2026-12-25",
+  "heure": "22:52",
+  "ligue": "nfl",
+  "event": "401873143",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "SEA 17-10 LAR",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
  }
 ]
