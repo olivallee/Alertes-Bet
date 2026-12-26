@@ -3521,7 +3521,8 @@
    "nom": "CHI",
    "ligne": 9.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "21 – 19"
  },
  {
   "cle": "nfl-401873141-underq-q3",
@@ -3538,7 +3539,8 @@
    "quart": 3,
    "total_q": 7
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "21 – 19"
  },
  {
   "cle": "nfl-401873141-terb-",
@@ -3551,7 +3553,7 @@
   "match": "CHI 14-10 GB",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873141-qb-",
@@ -3564,7 +3566,7 @@
   "match": "CHI 21-10 GB",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873141-underfin-",
@@ -3580,7 +3582,8 @@
    "type": "sans_points",
    "total": 34
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "21 – 19"
  },
  {
   "cle": "nfl-401873143-spq-q3",
@@ -3599,7 +3602,8 @@
    "nom": "SEA",
    "ligne": 2.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 13"
  },
  {
   "cle": "nfl-401873143-terb-",
@@ -3612,7 +3616,7 @@
   "match": "SEA 17-10 LAR",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873143-rb-",
@@ -3625,6 +3629,6 @@
   "match": "SEA 17-10 LAR",
   "etoiles": 5,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  }
 ]
