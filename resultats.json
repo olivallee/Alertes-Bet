@@ -3630,5 +3630,163 @@
   "etoiles": 5,
   "reference": null,
   "statut": "non suivi"
+ },
+ {
+  "cle": "nfl-401873145-tt1hCIN-",
+  "date": "2026-12-26",
+  "heure": "17:20",
+  "ligue": "nfl",
+  "event": "401873145",
+  "code": "tt1hCIN",
+  "strategie": "TT over 1st half",
+  "match": "IND 6-10 CIN",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "4",
+   "nom": "CIN",
+   "ligne": 12.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873145-fg1h-",
+  "date": "2026-12-26",
+  "heure": "17:27",
+  "ligue": "nfl",
+  "event": "401873145",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "IND 13-10 CIN",
+  "etoiles": 4,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873145-underq-q3",
+  "date": "2026-12-26",
+  "heure": "18:37",
+  "ligue": "nfl",
+  "event": "401873145",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "IND 16-27 CIN",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873145-terb-",
+  "date": "2026-12-26",
+  "heure": "18:43",
+  "ligue": "nfl",
+  "event": "401873145",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "IND 16-27 CIN",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-underq-q1",
+  "date": "2026-12-26",
+  "heure": "20:27",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "MIN 7-0 WSH",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-tt1hMIN-",
+  "date": "2026-12-26",
+  "heure": "20:52",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "tt1hMIN",
+  "strategie": "TT over 1st half",
+  "match": "MIN 7-0 WSH",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "16",
+   "nom": "MIN",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-fg1h-",
+  "date": "2026-12-26",
+  "heure": "21:03",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "MIN 10-0 WSH",
+  "etoiles": 3,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 1.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-underq-q3",
+  "date": "2026-12-26",
+  "heure": "22:10",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "MIN 10-10 WSH",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-rb-",
+  "date": "2026-12-26",
+  "heure": "22:38",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "MIN 10-17 WSH",
+  "etoiles": 5,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873147-terb-",
+  "date": "2026-12-26",
+  "heure": "22:38",
+  "ligue": "nfl",
+  "event": "401873147",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "MIN 10-17 WSH",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
  }
 ]
