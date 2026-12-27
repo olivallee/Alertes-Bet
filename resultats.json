@@ -3795,5 +3795,406 @@
   "etoiles": 3,
   "reference": null,
   "statut": "non suivi"
+ },
+ {
+  "cle": "nfl-401873149-underq-q1",
+  "date": "2026-12-27",
+  "heure": "13:30",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "underq",
+  "strategie": "Under 1er quart",
+  "match": "BAL 7-3 CLE",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 1,
+   "total_q": 10
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873151-tt1hNYJ-",
+  "date": "2026-12-27",
+  "heure": "13:43",
+  "ligue": "nfl",
+  "event": "401873151",
+  "code": "tt1hNYJ",
+  "strategie": "TT over 1st half",
+  "match": "NYJ 7-0 NE",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "20",
+   "nom": "NYJ",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873146-tt1hTB-",
+  "date": "2026-12-27",
+  "heure": "13:46",
+  "ligue": "nfl",
+  "event": "401873146",
+  "code": "tt1hTB",
+  "strategie": "TT over 1st half",
+  "match": "ATL 3-10 TB",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "27",
+   "nom": "TB",
+   "ligne": 12.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873149-tt1hBAL-",
+  "date": "2026-12-27",
+  "heure": "13:55",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "tt1hBAL",
+  "strategie": "TT over 1st half",
+  "match": "BAL 10-6 CLE",
+  "etoiles": 4,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "33",
+   "nom": "BAL",
+   "ligne": 12.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873146-fg1h-",
+  "date": "2026-12-27",
+  "heure": "14:01",
+  "ligue": "nfl",
+  "event": "401873146",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "ATL 3-13 TB",
+  "etoiles": 5,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 3.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873148-tt1hNO-",
+  "date": "2026-12-27",
+  "heure": "14:01",
+  "ligue": "nfl",
+  "event": "401873148",
+  "code": "tt1hNO",
+  "strategie": "TT over 1st half",
+  "match": "NO 14-6 ARI",
+  "etoiles": 3,
+  "reference": {
+   "type": "demie_over",
+   "equipe": "18",
+   "nom": "NO",
+   "ligne": 16.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-fg1h-",
+  "date": "2026-12-27",
+  "heure": "14:11",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "MIA 7-12 LAC",
+  "etoiles": 4,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873149-fg1h-",
+  "date": "2026-12-27",
+  "heure": "14:11",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "fg1h",
+  "strategie": "Over field goal 1st half",
+  "match": "BAL 10-6 CLE",
+  "etoiles": 5,
+  "reference": {
+   "type": "fg_1h_over",
+   "ligne": 3.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873149-underq-q3",
+  "date": "2026-12-27",
+  "heure": "15:05",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "BAL 20-6 CLE",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-spq-q3",
+  "date": "2026-12-27",
+  "heure": "15:05",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "MIA 10-12 LAC",
+  "etoiles": 3,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "24",
+   "nom": "LAC",
+   "ligne": 2.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873151-spq-q3",
+  "date": "2026-12-27",
+  "heure": "15:07",
+  "ligue": "nfl",
+  "event": "401873151",
+  "code": "spq",
+  "strategie": "Spread / TT 3e quart",
+  "match": "NYJ 24-0 NE",
+  "etoiles": 5,
+  "reference": {
+   "type": "quart_over",
+   "quart": 3,
+   "equipe": "20",
+   "nom": "NYJ",
+   "ligne": 9.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873144-underq-q3",
+  "date": "2026-12-27",
+  "heure": "15:09",
+  "ligue": "nfl",
+  "event": "401873144",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "PIT 0-10 CAR",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 3
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873146-terb-",
+  "date": "2026-12-27",
+  "heure": "15:10",
+  "ligue": "nfl",
+  "event": "401873146",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "ATL 9-23 TB",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-terb-",
+  "date": "2026-12-27",
+  "heure": "15:10",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "MIA 10-12 LAC",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873144-terb-",
+  "date": "2026-12-27",
+  "heure": "15:11",
+  "ligue": "nfl",
+  "event": "401873144",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "PIT 0-10 CAR",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873149-terb-",
+  "date": "2026-12-27",
+  "heure": "15:13",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "BAL 20-6 CLE",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873148-terb-",
+  "date": "2026-12-27",
+  "heure": "15:16",
+  "ligue": "nfl",
+  "event": "401873148",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "NO 28-16 ARI",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873149-qb-",
+  "date": "2026-12-27",
+  "heure": "15:36",
+  "ligue": "nfl",
+  "event": "401873149",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "BAL 20-6 CLE",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-rb-",
+  "date": "2026-12-27",
+  "heure": "15:41",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "MIA 20-19 LAC",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873146-rb-",
+  "date": "2026-12-27",
+  "heure": "15:43",
+  "ligue": "nfl",
+  "event": "401873146",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "ATL 9-23 TB",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873151-rb-",
+  "date": "2026-12-27",
+  "heure": "15:45",
+  "ligue": "nfl",
+  "event": "401873151",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "NYJ 31-0 NE",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-underfin-",
+  "date": "2026-12-27",
+  "heure": "15:46",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "MIA 20-19 LAC",
+  "etoiles": 5,
+  "reference": {
+   "type": "sans_points",
+   "total": 39
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873144-qb-",
+  "date": "2026-12-27",
+  "heure": "15:47",
+  "ligue": "nfl",
+  "event": "401873144",
+  "code": "qb",
+  "strategie": "QB pass attempts",
+  "match": "PIT 0-16 CAR",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873144-underfin-",
+  "date": "2026-12-27",
+  "heure": "15:55",
+  "ligue": "nfl",
+  "event": "401873144",
+  "code": "underfin",
+  "strategie": "Under fin de partie",
+  "match": "PIT 6-16 CAR",
+  "etoiles": 4,
+  "reference": {
+   "type": "sans_points",
+   "total": 22
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873148-rb-",
+  "date": "2026-12-27",
+  "heure": "15:56",
+  "ligue": "nfl",
+  "event": "401873148",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "NO 38-16 ARI",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873150-pml-",
+  "date": "2026-12-27",
+  "heure": "16:04",
+  "ligue": "nfl",
+  "event": "401873150",
+  "code": "pml",
+  "strategie": "Premium Moneyline",
+  "match": "MIA 20-22 LAC",
+  "etoiles": 4,
+  "reference": {
+   "type": "gagne",
+   "equipe": "15",
+   "nom": "MIA"
+  },
+  "statut": "en attente"
  }
 ]
