@@ -3811,7 +3811,8 @@
    "quart": 1,
    "total_q": 10
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "23 – 20"
  },
  {
   "cle": "nfl-401873151-tt1hNYJ-",
@@ -3829,7 +3830,8 @@
    "nom": "NYJ",
    "ligne": 9.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "34 – 0"
  },
  {
   "cle": "nfl-401873146-tt1hTB-",
@@ -3847,7 +3849,8 @@
    "nom": "TB",
    "ligne": 12.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "9 – 26"
  },
  {
   "cle": "nfl-401873149-tt1hBAL-",
@@ -3865,7 +3868,8 @@
    "nom": "BAL",
    "ligne": 12.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "23 – 20"
  },
  {
   "cle": "nfl-401873146-fg1h-",
@@ -3881,7 +3885,8 @@
    "type": "fg_1h_over",
    "ligne": 3.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "9 – 26"
  },
  {
   "cle": "nfl-401873148-tt1hNO-",
@@ -3899,7 +3904,8 @@
    "nom": "NO",
    "ligne": 16.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "41 – 16"
  },
  {
   "cle": "nfl-401873150-fg1h-",
@@ -3915,7 +3921,8 @@
    "type": "fg_1h_over",
    "ligne": 2.5
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 22"
  },
  {
   "cle": "nfl-401873149-fg1h-",
@@ -3931,7 +3938,8 @@
    "type": "fg_1h_over",
    "ligne": 3.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "23 – 20"
  },
  {
   "cle": "nfl-401873149-underq-q3",
@@ -3948,7 +3956,8 @@
    "quart": 3,
    "total_q": 7
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "23 – 20"
  },
  {
   "cle": "nfl-401873150-spq-q3",
@@ -3967,7 +3976,8 @@
    "nom": "LAC",
    "ligne": 2.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "20 – 22"
  },
  {
   "cle": "nfl-401873151-spq-q3",
@@ -3986,7 +3996,8 @@
    "nom": "NYJ",
    "ligne": 9.5
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "34 – 0"
  },
  {
   "cle": "nfl-401873144-underq-q3",
@@ -4003,7 +4014,8 @@
    "quart": 3,
    "total_q": 3
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "6 – 16"
  },
  {
   "cle": "nfl-401873146-terb-",
@@ -4016,7 +4028,7 @@
   "match": "ATL 9-23 TB",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873150-terb-",
@@ -4029,7 +4041,7 @@
   "match": "MIA 10-12 LAC",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873144-terb-",
@@ -4042,7 +4054,7 @@
   "match": "PIT 0-10 CAR",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873149-terb-",
@@ -4055,7 +4067,7 @@
   "match": "BAL 20-6 CLE",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873148-terb-",
@@ -4068,7 +4080,7 @@
   "match": "NO 28-16 ARI",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873149-qb-",
@@ -4081,7 +4093,7 @@
   "match": "BAL 20-6 CLE",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873150-rb-",
@@ -4094,7 +4106,7 @@
   "match": "MIA 20-19 LAC",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873146-rb-",
@@ -4107,7 +4119,7 @@
   "match": "ATL 9-23 TB",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873151-rb-",
@@ -4120,7 +4132,7 @@
   "match": "NYJ 31-0 NE",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873150-underfin-",
@@ -4136,7 +4148,8 @@
    "type": "sans_points",
    "total": 39
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 22"
  },
  {
   "cle": "nfl-401873144-qb-",
@@ -4149,7 +4162,7 @@
   "match": "PIT 0-16 CAR",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873144-underfin-",
@@ -4165,7 +4178,8 @@
    "type": "sans_points",
    "total": 22
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "6 – 16"
  },
  {
   "cle": "nfl-401873148-rb-",
@@ -4178,7 +4192,7 @@
   "match": "NO 38-16 ARI",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873150-pml-",
@@ -4195,7 +4209,8 @@
    "equipe": "15",
    "nom": "MIA"
   },
-  "statut": "en attente"
+  "statut": "perdu",
+  "final": "20 – 22"
  },
  {
   "cle": "nfl-401873154-underq-q3",
@@ -4212,7 +4227,8 @@
    "quart": 3,
    "total_q": 7
   },
-  "statut": "en attente"
+  "statut": "gagné",
+  "final": "24 – 30"
  },
  {
   "cle": "nfl-401873154-terb-",
@@ -4225,7 +4241,7 @@
   "match": "DAL 24-20 JAX",
   "etoiles": 3,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  },
  {
   "cle": "nfl-401873154-rb-",
@@ -4238,6 +4254,6 @@
   "match": "DAL 24-27 JAX",
   "etoiles": 4,
   "reference": null,
-  "statut": "en attente"
+  "statut": "non suivi"
  }
 ]
