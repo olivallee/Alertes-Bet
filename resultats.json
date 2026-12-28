@@ -4196,5 +4196,48 @@
    "nom": "MIA"
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873154-underq-q3",
+  "date": "2026-12-27",
+  "heure": "22:38",
+  "ligue": "nfl",
+  "event": "401873154",
+  "code": "underq",
+  "strategie": "Under 3e quart",
+  "match": "DAL 24-20 JAX",
+  "etoiles": 4,
+  "reference": {
+   "type": "quart_sans_points",
+   "quart": 3,
+   "total_q": 7
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873154-terb-",
+  "date": "2026-12-27",
+  "heure": "22:47",
+  "ligue": "nfl",
+  "event": "401873154",
+  "code": "terb",
+  "strategie": "TE / RB receiving",
+  "match": "DAL 24-20 JAX",
+  "etoiles": 3,
+  "reference": null,
+  "statut": "en attente"
+ },
+ {
+  "cle": "nfl-401873154-rb-",
+  "date": "2026-12-27",
+  "heure": "23:20",
+  "ligue": "nfl",
+  "event": "401873154",
+  "code": "rb",
+  "strategie": "RB rush attempts / yards",
+  "match": "DAL 24-27 JAX",
+  "etoiles": 4,
+  "reference": null,
+  "statut": "en attente"
  }
 ]
