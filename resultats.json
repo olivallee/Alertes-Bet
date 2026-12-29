@@ -4272,5 +4272,21 @@
   },
   "statut": "gagné",
   "final": "68 – 56"
+ },
+ {
+  "cle": "ncaaw-401919882-wgto-2",
+  "date": "2026-12-29",
+  "heure": "15:48",
+  "ligue": "ncaaw",
+  "event": "401919882",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "Chicago St 56-66 Howard",
+  "etoiles": 3,
+  "reference": {
+   "type": "total_over",
+   "ligne": 130.5
+  },
+  "statut": "en attente"
  }
 ]
