@@ -14,12 +14,15 @@ from pathlib import Path
 
 from regles import evaluer, message, confiance
 import sofa
+import cotes
 import suivi
 
 ICI = Path(__file__).parent
 CONFIG = json.loads((ICI / "config.json").read_text(encoding="utf-8-sig"))
 DEJA = ICI / "alertes_envoyees.json"
 # Sur GitHub, le token et le chat_id viennent des « secrets » (jamais écrits dans les fichiers)
+if CONFIG.get("odds_api_key") and not os.environ.get("ODDS_API_KEY"):
+    os.environ["ODDS_API_KEY"] = CONFIG["odds_api_key"]
 for cle, var in (("telegram_token", "TELEGRAM_TOKEN"), ("telegram_chat_id", "TELEGRAM_CHAT_ID")):
     if os.environ.get(var):
         CONFIG[cle] = os.environ[var]
@@ -209,7 +212,8 @@ def fiche_de(c):
     if not fiche and recs:
         fiche = recs[0].get("summary")
     rang = (c.get("curatedRank") or {}).get("current")
-    return {"fiche": fiche, "rang": rang if isinstance(rang, int) and 1 <= rang <= 25 else None}
+    return {"fiche": fiche, "rang": rang if isinstance(rang, int) and 1 <= rang <= 25 else None,
+            "nom_complet": c["team"].get("displayName")}
 
 
 def etat_complet(ligue, m):
@@ -436,6 +440,15 @@ def passage(deja, verbeux=False):
             if al["cle"] in deja:
                 continue
             txt = message(g, al)
+            if not al.get("pre") and not al.get("info"):
+                try:
+                    extra = cotes.lignes(g, suivi.reference(g, al))
+                except Exception as e:
+                    extra = None
+                    print(f"[cotes] non disponibles ({e})")
+                if extra:
+                    pied = "Vérifie la ligne dans Bet365 avant de miser."
+                    txt = txt.replace(pied, extra + "\n" + pied) if pied in txt else txt + "\n" + extra
             print(txt, "\n")
             try:
                 telegram(txt)
@@ -477,6 +490,7 @@ def main():
                 sys.exit(1)
             txt += (f"\n\nTon chat_id : {c}\nAjoute-le dans GitHub : Settings → Secrets and variables → Actions → "
                     "New repository secret, nom TELEGRAM_CHAT_ID.")
+        txt += "\n" + cotes.verifier()
         ok = telegram(txt)
         print("OK" if ok else "Échec")
         if not ok:
