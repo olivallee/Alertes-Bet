@@ -4255,5 +4255,21 @@
   "etoiles": 4,
   "reference": null,
   "statut": "non suivi"
+ },
+ {
+  "cle": "ncaaw-401913910-wgto-2",
+  "date": "2026-12-28",
+  "heure": "21:00",
+  "ligue": "ncaaw",
+  "event": "401913910",
+  "code": "wgto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "West Florida 61-54 UT Arlington",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 123.5
+  },
+  "statut": "en attente"
  }
 ]
