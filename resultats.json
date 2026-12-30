@@ -4288,5 +4288,53 @@
    "ligne": 130.5
   },
   "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401926140-gto-4",
+  "date": "2026-12-29",
+  "heure": "00:17",
+  "ligue": "ncaab",
+  "event": "401926140",
+  "code": "gto",
+  "strategie": "Game Total Over · 4 min",
+  "match": "UCLA 77-72 San Diego St",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 168.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401926140-gto-3",
+  "date": "2026-12-29",
+  "heure": "00:20",
+  "ligue": "ncaab",
+  "event": "401926140",
+  "code": "gto",
+  "strategie": "Game Total Over · 3 min",
+  "match": "UCLA 77-72 San Diego St",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 163.5
+  },
+  "statut": "en attente"
+ },
+ {
+  "cle": "ncaab-401926140-gto-2",
+  "date": "2026-12-29",
+  "heure": "00:29",
+  "ligue": "ncaab",
+  "event": "401926140",
+  "code": "gto",
+  "strategie": "Game Total Over · 2 min",
+  "match": "UCLA 80-75 San Diego St",
+  "etoiles": 5,
+  "reference": {
+   "type": "total_over",
+   "ligne": 165.5
+  },
+  "statut": "en attente"
  }
 ]
